@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071F35">
+<title>Profile | Impactra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071F35;--gold2:#FFC24D;--cream:#FFF8EC;--card:#fff;--muted:#5F7285;--border:#EBDDC2;--shadow:0 14px 36px rgba(7,31,53,.09)}
+body.dark{--cream:#071726;--card:#0B2438;--navy:#fff;--muted:#B9C9D6;--border:#1D3D55}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:var(--cream);color:#1E3448;overflow-x:hidden;padding-bottom:130px;transition:.3s}
+body.dark{color:#EAF4F8}button,input,select{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}
+.wrap{width:min(620px,calc(100% - 36px));margin:auto}
+.top{padding:22px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.user{display:flex;align-items:center;gap:13px;min-width:0}
+.avatar{width:50px;height:50px;flex:0 0 50px;border-radius:50%;background:linear-gradient(135deg,#0B4F7C,#071F35);color:#fff;display:grid;place-items:center;font-family:Manrope;font-size:20px;font-weight:800;overflow:hidden;border:2px solid #DCEBF2}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.greet{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.name{font-family:Manrope;font-size:19px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.top-actions{display:flex;gap:9px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--navy);font-size:19px;display:grid;place-items:center}
+.hero{margin-top:20px;background:linear-gradient(145deg,#0B4F7C,#073A63 55%,#041625);border-radius:22px;padding:28px 24px;color:#fff;box-shadow:var(--shadow)}
+.hero small{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#FFD166}
+.hero h1{font-family:Manrope;font-size:30px;font-weight:800;letter-spacing:-.7px;margin:12px 0 9px}
+.hero p{font-size:12.5px;color:#DCEBF2;line-height:1.75;max-width:430px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px 22px;margin-top:18px;box-shadow:0 8px 25px rgba(7,31,53,.045)}
+.photo-card{text-align:center}
+.big-avatar-wrap{position:relative;width:128px;height:128px;margin:2px auto 16px}
+.big-avatar{width:128px;height:128px;border-radius:50%;background:linear-gradient(145deg,#0B4F7C,#041625);color:#fff;display:grid;place-items:center;font-family:Manrope;font-size:44px;font-weight:800;overflow:hidden;border:3px solid #DCEBF2}
+.big-avatar img{width:100%;height:100%;object-fit:cover}
+.plus{position:absolute;right:2px;bottom:4px;width:36px;height:36px;border-radius:50%;border:3px solid var(--card);background:linear-gradient(135deg,var(--gold2),#F97316);color:#fff;font-size:21px;font-weight:800;display:grid;place-items:center}
+.photo-card p{font-size:12px;color:var(--muted)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:6px}
+.card h2{font-family:Manrope;font-size:20px;font-weight:800;color:var(--navy)}
+.card-head span{font-size:11px;color:var(--muted)}
+.card>p{font-size:12.5px;color:var(--muted);line-height:1.8}
+.field{margin-top:18px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.field input,.field select{width:100%;padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--navy);outline:none;font-size:13.5px}
+.btn{width:100%;border:0;border-radius:12px;padding:16px;margin-top:22px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--gold2),#F97316)}
+.btn-light{width:auto;border:1.5px solid var(--border);border-radius:99px;padding:11px 18px;margin-top:20px;font-size:12px;font-weight:800;background:var(--card);color:var(--navy)}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:200;width:min(560px,calc(100% - 32px));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:24px;padding:7px;box-shadow:0 15px 40px rgba(7,31,53,.16);display:grid;grid-template-columns:repeat(3,1fr)}
+body.dark .bottom{background:rgba(11,36,56,.96)}
+.bottom button{border:0;background:transparent;color:#94A3B8;font-size:19px;line-height:1;padding:10px 4px;border-radius:17px}
+.bottom small{display:block;font-size:10px;font-weight:700;margin-top:5px}
+.bottom button.active{background:linear-gradient(135deg,#0B4F7C,#071F35);color:#fff}
+.top-toast{position:fixed;top:82px;left:50%;transform:translate(-50%,-18px);z-index:350;width:min(560px,calc(100% - 32px));background:#fff;border:1px solid rgba(7,31,53,.08);border-radius:15px;padding:13px 40px 13px 13px;box-shadow:0 15px 40px rgba(7,31,53,.18);display:flex;gap:11px;align-items:center;opacity:0;pointer-events:none;transition:.4s}
+.top-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.t-icon{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#EAF4FB;color:#0B4F7C;display:grid;place-items:center;font-weight:800}
+.top-toast b{font-size:12px;color:#071F35}
+.top-toast p{font-size:11.5px;color:#425A6E;line-height:1.5}
+.top-toast p b{color:#16A34A}
+.top-toast small{font-size:10px;color:#94A3B8}
+.toast-close{position:absolute;right:10px;top:9px;border:0;background:transparent;color:#94A3B8;font-size:15px}
+.mini-toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);z-index:500;background:#071F35;color:#fff;padding:13px 17px;border-radius:12px;font-size:12px;font-weight:700;width:min(430px,calc(100% - 32px));text-align:center;opacity:0;pointer-events:none;transition:.3s;line-height:1.6}
+.mini-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:420px){.wrap{width:calc(100% - 32px)}.name{max-width:150px}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="user"><div class="avatar" id="avatar">M</div><div><div class="greet" id="greeting">Good afternoon</div><div class="name" id="firstName">Member</div></div></div>
+<div class="top-actions"><button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☾</button><button class="icon-btn" onclick="location.href='dashboard.html'">☰</button></div>
+</div>
+
+<div class="hero"><small>MEMBER PROFILE</small><h1>Your profile</h1><p>Manage your personal information, profile photo and bank details.</p></div>
+
+<div class="card photo-card">
+<div class="big-avatar-wrap">
+<div class="big-avatar" id="bigAvatar">M</div>
+<button class="plus" onclick="document.getElementById('photoInput').click()">+</button>
+</div>
+<p>Choose a photo, then save your profile to apply it.</p>
+<input type="file" id="photoInput" accept="image/*" hidden>
+</div>
+
+<div class="card">
+<div class="card-head"><h2>Personal details</h2><span>Your details</span></div>
+<div class="field"><label>Full name</label><input id="fullName" placeholder="Full name"></div>
+<div class="field"><label>Email address</label><input id="email" type="email" placeholder="Email address"></div>
+<div class="field"><label>Phone number</label><input id="phone" type="tel" placeholder="Phone number"></div>
+<button class="btn" onclick="saveProfile()">Save profile</button>
+</div>
+
+<div class="card">
+<h2>Bank account details</h2>
+<p>Save your preferred account for withdrawals.</p>
+<div class="field"><label>Bank</label>
+<select id="bank">
+<option value="">Select bank</option>
+<option>Access Bank</option><option>First Bank</option><option>GTBank</option><option>UBA</option><option>Zenith Bank</option><option>Fidelity Bank</option><option>FCMB</option><option>Union Bank</option><option>Stanbic IBTC</option><option>Sterling Bank</option><option>Wema Bank</option><option>Polaris Bank</option><option>Keystone Bank</option><option>Ecobank</option><option>Heritage Bank</option><option>Providus Bank</option><option>Jaiz Bank</option><option>OPay</option><option>Palmpay</option><option>Kuda Bank</option><option>Moniepoint</option>
+</select></div>
+<div class="field"><label>Account number</label><input id="accountNumber" inputmode="numeric" maxlength="10" placeholder="10-digit account number"></div>
+<div class="field"><label>Account name</label><input id="accountName" placeholder="Account holder name"></div>
+<button class="btn-light" onclick="saveBank()">Save bank details</button>
+</div>
+</div>
+
+<nav class="bottom">
+<button onclick="location.href='dashboard.html'">⌂<small>Home</small></button>
+<button onclick="location.href='food.html'">🍽<small>Food</small></button>
+<button class="active" onclick="location.href='profile.html'">♙<small>Profile</small></button>
+</nav>
+
+<div class="top-toast" id="topToast"><div class="t-icon">♙</div><div><b id="toastName">Michael · Nigeria</b><p id="toastText"></p><small id="toastTime"></small></div><button class="toast-close" onclick="hideToast()">✕</button></div>
+<div class="mini-toast" id="miniToast"></div>
+
+<script>
+let user={},bankDetails={};
+try{user=JSON.parse(localStorage.getItem('impactraUser')||'{}')}catch(e){}
+try{bankDetails=JSON.parse(localStorage.getItem('impactraBank')||'{}')}catch(e){}
+let pendingPhoto=localStorage.getItem('impactraPhoto')||'';
+
+const hour=new Date().getHours();
+document.getElementById('greeting').textContent=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+document.getElementById('fullName').value=user.name||'';
+document.getElementById('email').value=user.email||'';
+document.getElementById('phone').value=user.phone||'';
+document.getElementById('bank').value=bankDetails.bank||'';
+document.getElementById('accountNumber').value=bankDetails.accountNumber||'';
+document.getElementById('accountName').value=bankDetails.accountName||'';
+
+function showUser(){
+const full=(document.getElementById('fullName').value||user.name||'Member').trim();
+const first=full.split(' ')[0]||'Member';
+document.getElementById('firstName').textContent=first;
+const savedPhoto=localStorage.getItem('impactraPhoto');
+const html=savedPhoto?'<img src="'+savedPhoto+'" alt="">':first.charAt(0).toUpperCase();
+document.getElementById('avatar').innerHTML=html;
+document.getElementById('bigAvatar').innerHTML=pendingPhoto?'<img src="'+pendingPhoto+'" alt="">':first.charAt(0).toUpperCase();
+}
+showUser();
+
+document.getElementById('photoInput').addEventListener('change',function(){
+const file=this.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=function(e){
+pendingPhoto=e.target.result;
+document.getElementById('bigAvatar').innerHTML='<img src="'+pendingPhoto+'" alt="">';
+miniToast('Photo chosen. Tap Save profile to apply it.');
+};
+reader.readAsDataURL(file);
+});
+
+function saveProfile(){
+const name=document.getElementById('fullName').value.trim();
+const email=document.getElementById('email').value.trim();
+const phone=document.getElementById('phone').value.trim();
+if(!name||!email||!phone){miniToast('Please enter your full name, email address and phone number.');return}
+user={...user,name,email,phone};
+localStorage.setItem('impactraUser',JSON.stringify(user));
+if(pendingPhoto)localStorage.setItem('impactraPhoto',pendingPhoto);
+showUser();
+miniToast('Profile saved successfully.');
+}
+function saveBank(){
+const bank=document.getElementById('bank').value;
+const accountNumber=document.getElementById('accountNumber').value.trim();
+const accountName=document.getElementById('accountName').value.trim();
+if(!bank||!accountNumber||!accountName){miniToast('Please select your bank and enter account number and account name.');return}
+if(accountNumber.length!==10){miniToast('Account number must be 10 digits.');return}
+localStorage.setItem('impactraBank',JSON.stringify({bank,accountNumber,accountName}));
+miniToast('Bank details saved successfully.');
+}
+
+if(localStorage.getItem('impactraTheme')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀'}
+function toggleTheme(){const dark=document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=dark?'☀':'☾';localStorage.setItem('impactraTheme',dark?'dark':'light')}
+
+let miniTimer;
+function miniToast(text){const el=document.getElementById('miniToast');el.textContent=text;el.classList.add('show');clearTimeout(miniTimer);miniTimer=setTimeout(()=>el.classList.remove('show'),4000)}
+
+const toasts=[
+{name:'Michael · Nigeria',text:'Food Streak reward · <b>+₦15,000</b>',time:'Just now'},
+{name:'Sandra · Ghana',text:'Rent Relief programme · <b>+₦200,000</b>',time:'2 mins ago'},
+{name:'Brian · Kenya',text:'Daily Member Reward programme · <b>+5,000KSh</b>',time:'4 mins ago'},
+{name:'Blessing · Port Harcourt, Nigeria',text:'Business Empowerment programme · <b>+₦500,000</b>',time:'9 mins ago'},
+{name:'Grace · Nigeria',text:'Scholarship programme · Cambridge University Approved',time:'9 mins ago'},
+{name:'Daniel · Nairobi, Kenya',text:'Food Streak reward · Shared meals and claimed rewards',time:'10 mins ago'},
+{name:'Amina · Accra, Ghana',text:'Rent Relief · Account credited',time:'12 mins ago'},
+{name:'Chinedu · Lagos, Nigeria',text:'Daily Member Reward programme · <b>₦5,000</b>',time:'15 mins ago'},
+{name:'Peter · Mombasa, Kenya',text:'Business Empowerment programme · Application Approved',time:'19 mins ago'},
+{name:'Fatima · Abuja, Nigeria',text:'Scholarship programme · Applied for Manchester University',time:'20 mins ago'},
+{name:'Kwame · Kumasi, Ghana',text:'Food Streak programme · Meal sharing activity',time:'23 mins ago'},
+{name:'Olivia · London, United Kingdom',text:'Impactra member rewards · New programme information',time:'26 mins ago'},
+{name:'Daniel · Lagos, Nigeria',text:'Rent Relief approved · <b>+₦300,000</b>',time:'29 mins ago'},
+{name:'Esther · Enugu, Nigeria',text:'Business Empowerment application approved · <b>₦450,000</b>',time:'31 mins ago'},
+{name:'Mercy · Nairobi, Kenya',text:'Member reward credited · <b>+KSh 5,000</b>',time:'37 mins ago'},
+{name:'David · Abuja, Nigeria',text:'Withdrawal request placed · Pending processing',time:'40 mins ago'},
+{name:'Ama · Kumasi, Ghana',text:'Business Empowerment application submitted · Under review',time:'43 mins ago'}
+];
+let ti=0,hideTimer;
+const topToast=document.getElementById('topToast');
+function showToast(){
+const t=toasts[ti++%toasts.length];
+document.getElementById('toastName').textContent=t.name;
+document.getElementById('toastText').innerHTML=t.text;
+document.getElementById('toastTime').textContent=t.time;
+topToast.classList.add('show');
+clearTimeout(hideTimer);hideTimer=setTimeout(hideToast,7000);
+}
+function hideToast(){topToast.classList.remove('show')}
+setInterval(showToast,15000);
+</script>
+</body>
+</html>
