@@ -10,146 +10,120 @@
 <style>
 :root{--navy:#071F35;--navy2:#041625;--blue:#0E5A7A;--teal:#0E7C86;--gold:#F59E0B;--gold2:#FFC24D;--red:#E63B2E;--coral:#FF6B4A;--cream:#FFF8EC;--muted:#5F7285;--border:#EBDDC2;--green:#16A34A;--shadow:0 20px 50px rgba(7,31,53,.13)}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:130px}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{font-family:Inter,Arial,sans-serif;background:var(--cream);color:#1E3448;line-height:1.7;overflow-x:hidden}
-body.lock{overflow:hidden}
 a{text-decoration:none;color:inherit}button,input,select{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}
-.container{width:min(1160px,calc(100% - 48px));margin:auto}section{padding:82px 0}
-h1,h2,h3{font-family:Manrope,sans-serif;color:var(--navy);letter-spacing:-1.3px}
-h1{font-size:clamp(42px,6vw,72px);line-height:1.08;max-width:860px}
-h2{font-size:clamp(32px,4.3vw,49px);line-height:1.18;margin-bottom:17px}
-p{color:var(--muted);font-size:14px;line-height:1.85}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}section{padding:76px 0}
+h1,h2,h3{font-family:Manrope,sans-serif;color:var(--navy);letter-spacing:-1.2px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.12;max-width:860px}
+h2{font-size:clamp(30px,4.3vw,46px);line-height:1.22;margin-bottom:18px}
+p{color:var(--muted);font-size:14px;line-height:1.9}
 .accent{color:var(--red)}.muted{color:#8A9BA9}.soft{background:linear-gradient(180deg,#FBF1DC,#F7EDD8)}.white{background:#fff}
 header{position:sticky;top:0;z-index:100;background:rgba(255,250,238,.97);backdrop-filter:blur(18px);border-bottom:1px solid rgba(7,31,53,.08);box-shadow:0 8px 30px rgba(7,31,53,.06)}
-.navbar{min-height:96px;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{width:215px;height:auto;object-fit:contain}
+.navbar{min-height:72px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{width:165px;height:52px;object-fit:cover;object-position:center;flex-shrink:0}
 .nav-links{display:flex;align-items:center;gap:26px;font-size:12px;font-weight:600;color:#425A6E}
 .nav-links a:hover{color:var(--red)}
-.actions{display:flex;align-items:center;gap:14px;flex-shrink:0}
-.actions .btn-primary{padding:19px 30px;border-radius:17px;font-size:15px;background:linear-gradient(135deg,#0B4F7C,#073A63);box-shadow:0 14px 30px rgba(7,58,99,.28)}
-.menu{display:grid;place-items:center;width:60px;height:60px;border-radius:17px;border:1.5px solid #E3D5B8;background:#FFFCF4;color:#073A63;font-size:27px}
-.header-strip{padding:4px 0 14px}
-.header-strip span{display:inline-flex;align-items:center;gap:12px;font-size:10px;font-weight:800;letter-spacing:2.4px;color:#8A6D3B}
+.actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.actions .btn-primary{padding:14px 22px;border-radius:14px;font-size:14px;background:linear-gradient(135deg,#0B4F7C,#073A63);box-shadow:0 14px 30px rgba(7,58,99,.28)}
+.menu{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;border:1.5px solid #E3D5B8;background:#FFFCF4;color:#073A63;font-size:24px}
+.header-strip{padding:0 0 10px}
+.header-strip span{display:inline-flex;align-items:center;gap:12px;font-size:9.5px;font-weight:800;letter-spacing:2.4px;color:#8A6D3B}
 .header-strip span:before{content:"";width:28px;height:3px;border-radius:99px;background:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 21px;font-size:12px;font-weight:700;transition:.25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:14px 22px;font-size:12.5px;font-weight:700;transition:.25s}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;box-shadow:0 10px 24px rgba(7,31,53,.25)}
 .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#F97316);color:#fff;box-shadow:0 12px 28px rgba(245,158,11,.38)}
 .btn-outline{background:rgba(255,255,255,.6);border:1.5px solid var(--navy);color:var(--navy)}
 .btn-outline:hover{background:var(--navy);color:#fff}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:16px}
-.eyebrow:before{content:"";width:25px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold))}
-.section-heading{max-width:780px;margin-bottom:40px}
-.hero{padding:64px 0 76px;background:radial-gradient(circle at 90% 5%,rgba(255,194,77,.45),transparent 34%),radial-gradient(circle at 0% 90%,rgba(14,124,134,.16),transparent 32%),var(--cream)}
-.hero p{font-size:16px;max-width:670px;margin-top:20px}
-.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}.hero .btn{padding:16px 26px;font-size:13px;border-radius:14px}
-.tags{display:flex;flex-wrap:wrap;gap:12px 23px;margin-top:32px;padding-top:21px;border-top:1px solid rgba(7,31,53,.13)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:9.5px;letter-spacing:1.8px;font-weight:800;color:#8A6D3B;text-transform:uppercase;margin-bottom:18px}
+.eyebrow:before{content:"";width:28px;height:2.5px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.section-heading{max-width:780px;margin-bottom:44px}
+.hero{padding:56px 0 68px;background:radial-gradient(circle at 90% 5%,rgba(255,194,77,.45),transparent 34%),radial-gradient(circle at 0% 90%,rgba(14,124,134,.16),transparent 32%),var(--cream)}
+.hero p{font-size:15px;line-height:1.9;max-width:670px;margin-top:22px}
+.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.hero .btn{padding:16px 26px;font-size:13px;border-radius:14px}
+.tags{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(7,31,53,.13)}
 .tags span{font-size:9px;letter-spacing:1.1px;font-weight:800;color:#52687B}.tags span:before{content:"● ";color:var(--red);font-size:8px}
-.hero-image{margin-top:36px;width:100%;height:clamp(280px,42vw,490px);object-fit:cover;border-radius:24px;box-shadow:var(--shadow);background:linear-gradient(135deg,#FDE9BE,#FAD98A)}
-.marquee{background:linear-gradient(90deg,var(--navy2),var(--blue),var(--navy2));color:#fff;overflow:hidden;white-space:nowrap;padding:15px 0}
+.hero-image{margin-top:40px;width:100%;height:clamp(260px,42vw,460px);object-fit:cover;border-radius:24px;box-shadow:var(--shadow);background:linear-gradient(135deg,#FDE9BE,#FAD98A)}
+.marquee{background:linear-gradient(90deg,var(--navy2),var(--blue),var(--navy2));color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0}
 .track{display:inline-block;font-size:10px;font-weight:800;letter-spacing:2px;animation:roll 38s linear infinite}@keyframes roll{to{transform:translateX(-50%)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stat-card{background:#fff;border:1px solid var(--border);border-top:4px solid var(--gold);border-radius:16px;padding:30px 15px;text-align:center;transition:.3s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat-card{background:#fff;border:1px solid var(--border);border-top:4px solid var(--gold);border-radius:16px;padding:34px 16px;text-align:center;transition:.3s}
 .stat-card:nth-child(2){border-top-color:var(--teal)}.stat-card:nth-child(3){border-top-color:var(--red)}.stat-card:nth-child(4){border-top-color:var(--blue)}
 .stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .num{font-family:Manrope;font-size:clamp(27px,3.4vw,39px);font-weight:800;color:var(--navy)}
-.label{font-size:9px;font-weight:800;letter-spacing:1.1px;color:#87939E;margin-top:7px}
-.list{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:32px}
-.item,.feature{background:#fff;border:1px solid var(--border);border-radius:16px;padding:27px;transition:.3s}
+.label{font-size:9px;font-weight:800;letter-spacing:1.1px;color:#87939E;margin-top:8px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.item,.feature{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;transition:.3s}
 .item:hover,.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.item b{display:block;font-size:10px;letter-spacing:1.1px;color:var(--red);margin-bottom:12px}
-.item strong,.feature strong{display:block;font-size:16px;color:var(--navy);margin-bottom:8px}.item p,.feature p{font-size:13px}
-.highlight{color:var(--green);font-weight:800;font-size:18px}.subheading{margin-top:70px;max-width:780px}
-.programmes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
+.item b{display:block;font-size:10px;letter-spacing:1.1px;color:var(--red);margin-bottom:14px}
+.item strong,.feature strong{display:block;font-size:16px;color:var(--navy);margin-bottom:10px}.item p,.feature p{font-size:13px}
+.highlight{color:var(--green);font-weight:800;font-size:18px}.subheading{margin-top:76px;max-width:780px}
+.programmes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:38px}
 .program{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.3s}
 .program:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .program img{width:100%;height:245px;object-fit:cover;background:linear-gradient(135deg,#FDE9BE,#E8F4F4)}
-.program-content{padding:25px}.program h3{font-size:22px;margin-bottom:10px}.program p{font-size:13px}.program .btn{width:100%;margin-top:20px}
-.campaigns{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:30px}.campaigns img{width:100%;border-radius:18px;box-shadow:var(--shadow)}
-.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
-.plan{background:#fff;border:1px solid var(--border);border-radius:20px;padding:34px;transition:.3s}
+.program-content{padding:28px}.program h3{font-size:22px;margin-bottom:12px}.program p{font-size:13px}.program .btn{width:100%;margin-top:22px}
+.campaigns{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}.campaigns img{width:100%;border-radius:18px;box-shadow:var(--shadow)}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:38px}
+.plan{background:#fff;border:1px solid var(--border);border-radius:20px;padding:36px;transition:.3s}
 .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .plan.dark{background:linear-gradient(145deg,var(--teal),var(--blue) 45%,var(--navy2));color:#fff;border:0}
 .plan .small{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--red)}.plan.dark .small{color:var(--gold2)}
-.plan h3{font-size:28px;margin:12px 0}.plan.dark h3{color:#fff}.plan p{font-size:13px}.plan.dark p,.plan.dark li{color:#DCEBF2}
-.price{font-family:Manrope;font-size:41px;font-weight:800;color:var(--navy);margin:20px 0}.plan.dark .price{color:#fff}
-.plan ul{padding-left:20px;margin:20px 0 27px;color:#5D7183;font-size:13px}.plan li{margin-bottom:11px}.plan .btn{width:100%}
-.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}.faq{max-width:860px}
-details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:19px 22px;margin:12px 0}
+.plan h3{font-size:28px;margin:14px 0}.plan.dark h3{color:#fff}.plan p{font-size:13px}.plan.dark p,.plan.dark li{color:#DCEBF2}
+.price{font-family:Manrope;font-size:41px;font-weight:800;color:var(--navy);margin:22px 0}.plan.dark .price{color:#fff}
+.plan ul{padding-left:20px;margin:22px 0 30px;color:#5D7183;font-size:13px}.plan li{margin-bottom:12px}.plan .btn{width:100%}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:32px}.faq{max-width:860px}
+details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:21px 24px;margin:14px 0}
 summary{cursor:pointer;font-weight:700;font-size:13px;list-style:none;display:flex;justify-content:space-between;gap:15px;color:var(--navy)}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:21px;color:var(--red)}details[open] summary:after{content:"−"}details p{font-size:13px;margin-top:12px}
-.cta{background:linear-gradient(130deg,#FFF0C9,#FFE1A1);border:1px solid #F2D48A;border-radius:24px;padding:65px 25px;text-align:center}
-.cta h2{max-width:680px;margin:0 auto 15px}.cta p{max-width:620px;margin:auto}.cta .buttons{justify-content:center}
-footer{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:65px 0 25px}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px}
-.footer-brand img{width:200px;height:auto;object-fit:contain;background:#FFF8EC;padding:8px;border-radius:12px;margin-bottom:16px}
-footer h3{color:#fff;font-size:11px;letter-spacing:1.3px;margin-bottom:18px}
-footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-size:12px;margin:10px 0}footer a:hover{color:var(--gold2)}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap}.footer-bottom p{font-size:11px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:21px;color:var(--red)}details[open] summary:after{content:"−"}details p{font-size:13px;margin-top:14px}
+.cta{background:linear-gradient(130deg,#FFF0C9,#FFE1A1);border:1px solid #F2D48A;border-radius:24px;padding:68px 28px;text-align:center}
+.cta h2{max-width:680px;margin:0 auto 16px}.cta p{max-width:620px;margin:auto}.cta .buttons{justify-content:center}
+footer{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:68px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+.footer-brand img{width:165px;height:52px;object-fit:cover;object-position:center;background:#FFF8EC;padding:4px;border-radius:12px;margin-bottom:18px}
+footer h3{color:#fff;font-size:11px;letter-spacing:1.3px;margin-bottom:20px}
+footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-size:12px;margin:12px 0}footer a:hover{color:var(--gold2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.footer-bottom p{font-size:11px}
 .green-light{width:9px;height:9px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 1.6s infinite;flex:0 0 9px}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.phone-wrap{position:relative;max-width:430px;margin:50px auto 10px;padding:0 18px}
+.phone-wrap{position:relative;max-width:430px;margin:54px auto 10px;padding:0 18px}
 .phone{background:#fff;border:10px solid var(--navy);border-radius:48px;padding:24px 20px 16px;box-shadow:0 35px 75px rgba(7,31,53,.28);position:relative;overflow:hidden}
 .phone:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:24px;background:var(--navy);border-radius:0 0 18px 18px}
-.phone-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 34px}
-.phone-head img{width:125px;height:auto;object-fit:contain}
+.phone-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 36px}
+.phone-head img{width:125px;height:40px;object-fit:cover;object-position:center}
 .member-pill{display:inline-flex;align-items:center;gap:7px;background:#FFF0C9;color:var(--navy);font-size:9px;font-weight:800;letter-spacing:1px;padding:8px 11px;border-radius:99px}
 .member-pill i{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:pulse 1.6s infinite}
 .phone-small{font-size:9px;font-weight:800;letter-spacing:1.8px;color:#C47A06}
-.phone h3{font-size:34px;letter-spacing:-1.2px;margin:6px 0 2px}.phone-sub{font-size:12px}
-.social-card{background:linear-gradient(145deg,var(--teal),var(--blue) 45%,var(--navy2));border-radius:22px;padding:22px;color:#fff;margin:24px 0}
+.phone h3{font-size:34px;letter-spacing:-1.2px;margin:8px 0 4px}.phone-sub{font-size:12px}
+.social-card{background:linear-gradient(145deg,var(--teal),var(--blue) 45%,var(--navy2));border-radius:22px;padding:24px;color:#fff;margin:26px 0}
 .social-top{display:flex;justify-content:space-between;gap:15px}.social-card small{font-size:8px;font-weight:800;letter-spacing:1.6px;color:#FFD166}
-.social-card h4{font-family:Manrope;font-size:22px;line-height:1.2;margin-top:5px}.social-card p{font-size:11px;color:#DCEBF2}
+.social-card h4{font-family:Manrope;font-size:22px;line-height:1.2;margin-top:6px}.social-card p{font-size:11px;color:#DCEBF2}
 .amount{text-align:right}.amount small{color:#DCEBF2}.amount b{display:block;font-family:Manrope;font-size:32px;color:var(--gold2);line-height:1}
-.progress{height:6px;background:rgba(255,255,255,.2);border-radius:99px;margin:20px 0 12px;overflow:hidden}
+.progress{height:6px;background:rgba(255,255,255,.2);border-radius:99px;margin:22px 0 14px;overflow:hidden}
 .progress span{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--gold2),var(--coral))}
 .social-card .check{font-size:11px;color:#EAF4F8}
-.phone-row{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px}
+.phone-row{display:flex;justify-content:space-between;align-items:center;margin:26px 0 16px}
 .phone-row b{font-size:14px;color:var(--navy)}.phone-row span{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#C47A06}
-.phone-features{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.phone-feature{background:#FFFBF2;border:1px solid var(--border);border-radius:16px;padding:14px 5px;text-align:center}
-.phone-feature i{width:36px;height:36px;margin:0 auto 9px;border-radius:11px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
-.phone-feature span{display:block;font-size:9px;line-height:1.35;color:#52687B;font-weight:600}
-.updates{background:#FFFBF2;border:1px solid var(--border);border-radius:18px;padding:17px;margin-top:22px}
-.update{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F3E7CE}
-.update b{display:block;font-size:11px;color:var(--navy);line-height:1.35}.update small{font-size:10px;color:#94A3B8}
+.phone-features{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.phone-feature{background:#FFFBF2;border:1px solid var(--border);border-radius:16px;padding:16px 5px;text-align:center}
+.phone-feature i{width:36px;height:36px;margin:0 auto 10px;border-radius:11px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.phone-feature span{display:block;font-size:9px;line-height:1.4;color:#52687B;font-weight:600}
+.updates{background:#FFFBF2;border:1px solid var(--border);border-radius:18px;padding:19px;margin-top:24px}
+.update{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #F3E7CE}
+.update b{display:block;font-size:11px;color:var(--navy);line-height:1.4}.update small{font-size:10px;color:#94A3B8}
 .update em{font-style:normal;font-size:9px;font-weight:800;color:#16A34A}
-.phone-nav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;border-top:1px solid var(--border);margin:20px -20px -16px;padding:13px 10px 8px;background:#fff}
-.phone-nav span{font-size:20px;color:#94A3B8;line-height:1}.phone-nav small{display:block;font-size:9px;margin-top:4px;color:#94A3B8}
+.phone-nav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;border-top:1px solid var(--border);margin:22px -20px -16px;padding:14px 10px 10px;background:#fff}
+.phone-nav span{font-size:20px;color:#94A3B8;line-height:1}.phone-nav small{display:block;font-size:9px;margin-top:5px;color:#94A3B8}
 .phone-nav .active,.phone-nav .active small{color:var(--gold)}
-.float-card{position:absolute;z-index:3;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 45px rgba(7,31,53,.2);padding:13px 15px;display:flex;gap:11px;align-items:center;animation:floaty 3.5s ease-in-out infinite}
-.float-card b{display:block;font-size:12px;color:var(--navy);line-height:1.3}.float-card small{font-size:10px;color:#94A3B8}
+.float-card{position:absolute;z-index:3;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 45px rgba(7,31,53,.2);padding:14px 16px;display:flex;gap:12px;align-items:center;animation:floaty 3.5s ease-in-out infinite}
+.float-card b{display:block;font-size:12px;color:var(--navy);line-height:1.35}.float-card small{font-size:10px;color:#94A3B8}
 .float-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;display:grid;place-items:center;font-weight:800}
 .float-icon.orange{background:linear-gradient(135deg,var(--gold2),#F97316)}
 .float-right{right:-8px;top:118px}.float-left{left:-8px;bottom:92px;animation-delay:1.2s}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.auth{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 90% 0%,rgba(255,194,77,.4),transparent 35%),var(--cream);overflow-y:auto;display:none}
-.auth.open{display:block;animation:fadeIn .3s ease}
-.auth-top{background:linear-gradient(90deg,var(--navy2),var(--blue));color:#fff;padding:11px 0;font-size:10px;font-weight:800;letter-spacing:1.5px}
-.auth-top .container{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.secure{display:flex;align-items:center;gap:8px}
-.auth-head{padding:14px 0;border-bottom:1px solid var(--border);background:rgba(255,248,236,.96);position:sticky;top:0;z-index:2}
-.auth-head .container{display:flex;justify-content:space-between;align-items:center}
-.close-auth{width:52px;height:52px;border-radius:15px;border:1.5px solid #E3D5B8;background:#FFFCF4;font-size:20px;color:var(--navy)}
-.auth-wrap{width:min(620px,calc(100% - 36px));margin:42px auto 80px;text-align:center}
-.auth-wrap .eyebrow{justify-content:center}.auth-wrap h2{font-size:clamp(33px,6vw,47px);margin-bottom:8px}
-.auth-card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:27px;margin-top:28px;text-align:left;box-shadow:var(--shadow)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:#F6EAD2;border-radius:14px;padding:5px;margin-bottom:27px}
-.tabs button{border:0;background:transparent;padding:13px;border-radius:10px;font-weight:700;font-size:13px;color:var(--muted)}
-.tabs button.active{background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff}
-.auth-card h3{font-size:25px;letter-spacing:-.7px}.auth-card>p{font-size:13px;margin:5px 0 23px}
-.field{margin-bottom:16px}.field label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:7px}
-.field input,.field select{width:100%;padding:14px 15px;border:1px solid #E7D9BC;border-radius:12px;background:#FFFCF5;outline:none;color:var(--navy);font-size:13px}
-.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,158,11,.15)}
-.pass-wrap{position:relative}.pass-wrap input{padding-right:54px}
-.pass-wrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#FFF0C9;width:36px;height:36px;border-radius:9px}
-.agree{display:flex;gap:10px;font-size:12px;color:var(--muted);margin:18px 0}.agree input{margin-top:4px;width:16px;height:16px;accent-color:var(--navy)}
-.agree a{color:var(--red);font-weight:700}.auth-submit{width:100%;padding:15px;font-size:13px}
-.forgot{display:block;text-align:right;color:var(--red);font-size:12px;font-weight:700;margin:-5px 0 18px}
-.form-msg{display:none;margin-top:15px;padding:13px;border-radius:12px;font-size:12px;font-weight:600}
-.form-msg.success{display:block;background:#DCFCE7;color:#166534}.form-msg.error{display:block;background:#FEE2E2;color:#991B1B}
 .hidden{display:none!important}
-.toast{position:fixed;bottom:16px;z-index:400;width:min(430px,calc(100% - 32px));background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border:1px solid rgba(7,31,53,.1);border-radius:18px;padding:14px 42px 14px 14px;box-shadow:0 24px 60px rgba(7,31,53,.25);display:flex;gap:13px;align-items:center;opacity:0;transition:.55s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.toast{position:fixed;bottom:16px;z-index:400;width:min(430px,calc(100% - 32px));background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border:1px solid rgba(7,31,53,.1);border-radius:18px;padding:15px 42px 15px 15px;box-shadow:0 24px 60px rgba(7,31,53,.25);display:flex;gap:14px;align-items:center;opacity:0;transition:.55s cubic-bezier(.2,.9,.3,1);pointer-events:none}
 .toast.left{left:16px;right:auto;transform:translateX(-120%)}
 .toast.right{right:16px;left:auto;transform:translateX(120%)}
 .toast.show{transform:translateX(0);opacity:1;pointer-events:auto}
@@ -159,40 +133,38 @@ footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-
 .verified{color:#fff;background:#1D9BF0;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800}
 .live{font-size:9px;font-weight:800;letter-spacing:1px;color:#15803D;background:#DCFCE7;padding:3px 7px;border-radius:99px;display:inline-flex;align-items:center;gap:5px}
 .live i{width:6px;height:6px;border-radius:50%;background:#22C55E;animation:pulse 1.6s infinite}
-.toast p{font-size:12.5px;line-height:1.45;color:#52687B}.toast small{font-size:11px;color:#94A3B8}
+.toast p{font-size:12.5px;line-height:1.5;color:#52687B}.toast small{font-size:11px;color:#94A3B8}
 .toast-close{position:absolute;right:10px;top:9px;border:0;background:transparent;color:#94A3B8;font-size:18px}
 .toast-progress{position:absolute;left:14px;right:14px;bottom:0;height:3px;background:#EEF2F7;overflow:hidden}
 .toast-progress span{display:block;height:100%;background:linear-gradient(90deg,#22C55E,var(--gold),var(--coral));transform-origin:left}
 .toast.show .toast-progress span{animation:shrink 7s linear forwards}@keyframes shrink{to{transform:scaleX(0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .hero .eyebrow{animation:fadeUp .6s ease both}.hero h1{animation:fadeUp .7s ease .1s both}.hero p{animation:fadeUp .7s ease .2s both}.hero .buttons{animation:fadeUp .7s ease .3s both}.hero .tags{animation:fadeUp .7s ease .4s both}
 .reveal{opacity:0;transform:translateY(18px);transition:.65s}.reveal.visible{opacity:1;transform:none}
 @media(max-width:1020px){
-.nav-links{display:none;position:absolute;top:128px;left:0;width:100%;background:#fff;padding:22px;flex-direction:column;align-items:flex-start;gap:19px;box-shadow:var(--shadow)}
+.nav-links{display:none;position:absolute;top:112px;left:0;width:100%;background:#fff;padding:24px;flex-direction:column;align-items:flex-start;gap:20px;box-shadow:var(--shadow)}
 .nav-links.open{display:flex}.stats{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
 .container{width:calc(100% - 32px)}section{padding:64px 0}
-.navbar{min-height:88px;gap:10px}.logo{width:168px;height:auto}
-.actions{gap:10px}.actions .btn-primary{padding:17px 20px;font-size:14px;border-radius:16px;white-space:nowrap}
-.menu{width:55px;height:55px;border-radius:16px;font-size:25px}.nav-links{top:122px}
-.hero{padding:47px 0 57px}.hero-image{height:245px;border-radius:16px}
+.navbar{min-height:68px;gap:10px}.logo{width:140px;height:45px}
+.actions{gap:10px}.actions .btn-primary{padding:13px 18px;font-size:13.5px;border-radius:14px;white-space:nowrap}
+.menu{width:50px;height:50px;border-radius:15px;font-size:23px}.nav-links{top:108px}
+.hero{padding:44px 0 56px}.hero-image{height:245px;border-radius:16px;margin-top:36px}
 .list,.programmes,.plans,.campaigns,.feature-grid{grid-template-columns:1fr}
 .program img{height:220px}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}
 .phone-wrap{padding:0 8px}.phone{border-width:8px;border-radius:42px}.float-right{right:0}.float-left{left:0}
-.auth-card{padding:20px}
 }
-@media(max-width:380px){.logo{width:145px;height:auto}.actions .btn-primary{padding:15px;font-size:13px}.menu{width:50px;height:50px}}
+@media(max-width:380px){.logo{width:126px;height:42px}.actions .btn-primary{padding:12px 15px;font-size:13px}.menu{width:47px;height:47px}}
 </style>
 </head>
 <body>
 
 <header>
 <div class="container navbar">
-<a href="#"><img src="logo.png" class="logo" alt="Impactra"></a>
+<a href="index.html"><img src="logo.png" class="logo" alt="Impactra"></a>
 <nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#programmes">Programmes</a><a href="#campaigns">Campaigns</a><a href="#plans">Membership</a><a href="#faq">FAQs</a></nav>
-<div class="actions"><button class="btn btn-primary" onclick="openAuth('signup')">Get started</button>
+<div class="actions"><button class="btn btn-primary" onclick="location.href='signup.html'">Get started</button>
 <button class="menu" id="menuBtn">☰</button></div>
 </div>
 <div class="container header-strip"><span>PEOPLE • PURPOSE • PROGRESS</span></div>
@@ -230,7 +202,7 @@ footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-
 <section class="white"><div class="container">
 <div class="section-heading"><div class="eyebrow">Practical support</div><h2>A helping hand can <span class="accent">change what comes next.</span></h2>
 <p>Eligible applicants may access programme support of up to <span class="highlight">₦500,000</span>, subject to the terms of each initiative.</p>
-<div class="buttons"><button class="btn btn-gold" onclick="openAuth('signup')">Ask about available support ↗</button></div></div>
+<div class="buttons"><button class="btn btn-gold" onclick="location.href='signup.html'">Ask about available support ↗</button></div></div>
 <div class="subheading"><div class="eyebrow">Participation & rewards</div><h2>Your time, skills<br><span class="accent">and effort can count.</span></h2>
 <p>Members can take part in community activities, practical tasks and referral opportunities.</p></div>
 <div class="list">
@@ -242,11 +214,11 @@ footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-
 <section id="programmes" class="soft"><div class="container">
 <div class="section-heading"><div class="eyebrow">Our programmes</div><h2>Designed around<br><span class="muted">real human needs.</span></h2></div>
 <div class="programmes">
-<div class="program"><img src="food.jpg" alt=""><div class="program-content"><h3>Food & Reward System</h3><p>Share meals you enjoy, post a photo and build your food streak.</p><button class="btn btn-outline" onclick="openAuth('signup')">Explore programme ↗</button></div></div>
-<div class="program"><img src="workline.jpg" alt=""><div class="program-content"><h3>Impactra Workline</h3><p>Discover online work opportunities and follow a clear application process.</p><button class="btn btn-outline" onclick="openAuth('signup')">Explore programme ↗</button></div></div>
-<div class="program"><img src="anonymous.jpg" alt=""><div class="program-content"><h3>Impactra Anonymous Aid</h3><p>Request assistance with medical bills, school fees, rent and utilities.</p><button class="btn btn-outline" onclick="openAuth('signup')">Explore programme ↗</button></div></div>
-<div class="program"><img src="restaurant.jpg" alt=""><div class="program-content"><h3>Impactra Restaurant</h3><p>Browse meals and use eligible food credits to place orders.</p><button class="btn btn-outline" onclick="openAuth('signup')">Explore programme ↗</button></div></div>
-<div class="program"><img src="rent.jpg" alt=""><div class="program-content"><h3>Impactra Rent Relief</h3><p>Learn how the rent-support pathway works and review the requirements.</p><button class="btn btn-outline" onclick="openAuth('signup')">Explore programme ↗</button></div></div>
+<div class="program"><img src="food.jpg" alt=""><div class="program-content"><h3>Food & Reward System</h3><p>Share meals you enjoy, post a photo and build your food streak.</p><button class="btn btn-outline" onclick="location.href='signup.html'">Explore programme ↗</button></div></div>
+<div class="program"><img src="workline.jpg" alt=""><div class="program-content"><h3>Impactra Workline</h3><p>Discover online work opportunities and follow a clear application process.</p><button class="btn btn-outline" onclick="location.href='signup.html'">Explore programme ↗</button></div></div>
+<div class="program"><img src="anonymous.jpg" alt=""><div class="program-content"><h3>Impactra Anonymous Aid</h3><p>Request assistance with medical bills, school fees, rent and utilities.</p><button class="btn btn-outline" onclick="location.href='signup.html'">Explore programme ↗</button></div></div>
+<div class="program"><img src="restaurant.jpg" alt=""><div class="program-content"><h3>Impactra Restaurant</h3><p>Browse meals and use eligible food credits to place orders.</p><button class="btn btn-outline" onclick="location.href='signup.html'">Explore programme ↗</button></div></div>
+<div class="program"><img src="rent.jpg" alt=""><div class="program-content"><h3>Impactra Rent Relief</h3><p>Learn how the rent-support pathway works and review the requirements.</p><button class="btn btn-outline" onclick="location.href='signup.html'">Explore programme ↗</button></div></div>
 </div></div></section>
 
 <section id="campaigns"><div class="container">
@@ -259,10 +231,10 @@ footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-
 <div class="plans">
 <div class="plan"><div class="small">6 MONTHS ACCESS</div><h3>Magnate Plan</h3><p>Essential access to selected Impactra features.</p><div class="price">₦9,500</div>
 <ul><li>Post What You Eat: up to ₦2,500, three times daily</li><li>Food Streak: ₦250 per qualifying streak</li><li>Rent Relief pathway: ₦200,000 – ₦500,000</li><li>Six months of membership access</li></ul>
-<button class="btn btn-primary" onclick="openAuth('signup')">Choose Magnate Plan</button></div>
+<button class="btn btn-primary" onclick="location.href='signup.html'">Choose Magnate Plan</button></div>
 <div class="plan dark"><div class="small">12 MONTHS ACCESS</div><h3>Tycoon Plan</h3><p>Expanded access to Impactra features and programmes.</p><div class="price">₦16,500</div>
 <ul><li>Post What You Eat: up to ₦5,000 daily</li><li>Food Streak: ₦500 per qualifying streak</li><li>Rent Relief pathway: ₦500,000 – ₦1,000,000</li><li>Twelve months of membership access</li></ul>
-<button class="btn btn-gold" onclick="openAuth('signup')">Choose Tycoon Plan</button></div>
+<button class="btn btn-gold" onclick="location.href='signup.html'">Choose Tycoon Plan</button></div>
 </div></div></section>
 
 <section><div class="container">
@@ -310,7 +282,7 @@ footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-
 <section><div class="container"><div class="cta">
 <div class="eyebrow">Be part of something meaningful</div><h2>Potential deserves<br><span class="muted">an opportunity.</span></h2>
 <p>Explore our programmes and discover how Impactra is helping people build stronger futures.</p>
-<div class="buttons"><button class="btn btn-primary" onclick="openAuth('signup')">Get started with Impactra ↗</button></div>
+<div class="buttons"><button class="btn btn-primary" onclick="location.href='signup.html'">Get started with Impactra ↗</button></div>
 </div></div></section>
 </main>
 
@@ -320,30 +292,6 @@ footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-
 <div><h3>INFORMATION</h3><a href="#">Privacy Policy</a><a href="#">Refund Policy</a><a href="#">Terms of Use</a><a href="mailto:impactra@official.com">Contact</a></div>
 <div><h3>GET IN TOUCH</h3><p>impactra@official.com<br>Lagos, Nigeria</p></div>
 </div><div class="footer-bottom"><p>© 2026 Impactra. All rights reserved.</p><p>Igniting potential. Transforming lives.</p></div></div></footer>
-
-<div class="auth" id="authPage">
-<div class="auth-top"><div class="container"><span>PEOPLE • PURPOSE • PROGRESS</span><span class="secure"><i class="green-light"></i> SECURE ACCOUNT ACCESS</span></div></div>
-<div class="auth-head"><div class="container"><img src="logo.png" class="logo" alt="Impactra"><button class="close-auth" onclick="closeAuth()">✕</button></div></div>
-<div class="auth-wrap"><div class="eyebrow">Your next chapter starts here</div><h2>Welcome to Impactra</h2>
-<p>Create your account or sign in to continue to your member dashboard.</p>
-<div class="auth-card">
-<div class="tabs"><button id="signupTab" class="active" onclick="switchAuth('signup')">Sign Up</button><button id="signinTab" onclick="switchAuth('signin')">Sign In</button></div>
-<form id="signupForm"><h3>Create your account</h3><p>Enter your details to get started.</p>
-<div class="field"><label>Full name</label><input id="fullName" required placeholder="Enter your full name"></div>
-<div class="field"><label>Email address</label><input type="email" required placeholder="you@example.com"></div>
-<div class="field"><label>Phone number</label><input type="tel" required placeholder="+234..."></div>
-<div class="field"><label>Country</label><select required><option value="">Select your country</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>Cameroon</option><option>Uganda</option><option>United Kingdom</option><option>United States</option><option>Other</option></select></div>
-<div class="field"><label>Password</label><div class="pass-wrap"><input id="signupPassword" type="password" required minlength="8" placeholder="At least 8 characters"><button type="button" onclick="togglePass('signupPassword',this)">👁</button></div></div>
-<div class="field"><label>Confirm password</label><div class="pass-wrap"><input id="confirmPassword" type="password" required minlength="8" placeholder="Repeat password"><button type="button" onclick="togglePass('confirmPassword',this)">👁</button></div></div>
-<div class="field"><label>Reason for signing up</label><select required><option value="">Choose what interests you</option><option>Cooking dishes / Food rewards</option><option>Rent relief</option><option>Scholarship application</option><option>Bills assistance</option><option>Order food from restaurants</option><option>Financial assistance</option><option>Hospitality</option></select></div>
-<label class="agree"><input type="checkbox" required><span>I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms & Conditions</a>.</span></label>
-<button class="btn btn-primary auth-submit">Create account →</button><div class="form-msg" id="signupMsg"></div></form>
-<form id="signinForm" class="hidden"><h3>Good to see you again</h3><p>Sign in with your email address or phone number.</p>
-<div class="field"><label>Email or phone number</label><input id="signinId" required placeholder="Email address or phone number"></div>
-<div class="field"><label>Password</label><div class="pass-wrap"><input id="signinPassword" type="password" required placeholder="Enter your password"><button type="button" onclick="togglePass('signinPassword',this)">👁</button></div></div>
-<a class="forgot" href="#" onclick="return forgotPassword()">Forgot password?</a>
-<button class="btn btn-primary auth-submit">Sign in →</button><div class="form-msg" id="signinMsg"></div></form>
-</div></div></div>
 
 <div class="toast left" id="toast">
 <div class="avatar"><span id="toastInitials">DO</span><i class="green-light"></i></div>
@@ -356,21 +304,6 @@ footer p{font-size:13px;color:#B9C9D6}footer a{display:block;color:#CBD8E2;font-
 const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
 menuBtn.onclick=()=>{const o=navLinks.classList.toggle('open');menuBtn.textContent=o?'✕':'☰'};
 navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>{navLinks.classList.remove('open');menuBtn.textContent='☰'});
-function openAuth(t){const p=document.getElementById('authPage');p.classList.add('open');document.body.classList.add('lock');switchAuth(t);p.scrollTop=0}
-function closeAuth(){document.getElementById('authPage').classList.remove('open');document.body.classList.remove('lock')}
-function switchAuth(t){const s=t==='signup';
-document.getElementById('signupForm').classList.toggle('hidden',!s);
-document.getElementById('signinForm').classList.toggle('hidden',s);
-document.getElementById('signupTab').classList.toggle('active',s);
-document.getElementById('signinTab').classList.toggle('active',!s)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
-function togglePass(id,b){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁':'🙈'}
-function showMsg(id,text,type){const e=document.getElementById(id);e.textContent=text;e.className='form-msg '+type}
-function forgotPassword(){if(!document.getElementById('signinId').value.trim()){showMsg('signinMsg','Please enter your email or phone number first.','error')}else{showMsg('signinMsg','Password recovery is not yet connected. Please contact support.','error')}return false}
-document.getElementById('signupForm').onsubmit=e=>{e.preventDefault();
-if(document.getElementById('signupPassword').value!==document.getElementById('confirmPassword').value)return showMsg('signupMsg','Passwords do not match. Please check and try again.','error');
-showMsg('signupMsg','Your details have been validated. Connect your registration backend before accepting real accounts.','success')};
-document.getElementById('signinForm').onsubmit=e=>{e.preventDefault();showMsg('signinMsg','Connect your secure login service before enabling sign-in.','error')};
 function animateCounter(el){const t=+el.dataset.t,p=el.dataset.p||'',s=el.dataset.s||'',start=performance.now();
 function u(now){const x=Math.min((now-start)/1800,1);el.textContent=p+Math.floor(t*(1-Math.pow(1-x,3))).toLocaleString('en-NG')+s;if(x<1)requestAnimationFrame(u)}requestAnimationFrame(u)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);io.unobserve(e.target)}}),{threshold:.5});
@@ -380,44 +313,43 @@ document.querySelectorAll('section:not(.hero) .container > *, .stat-card, .item,
 
 /* 36 PEOPLE POP-UP, DIFFERENT ENDS, SLOW INTERVAL */
 const toasts=[
-{name:'Daniel O.',initials:'DO',color:'linear-gradient(135deg,#0E7C86,#071F35)',text:'Nigeria · Impactra Workline · Full-time opportunity: ₦150,000–₦200,000/month.',time:'Just now · Verified activity'},
-{name:'Amina K.',initials:'AK',color:'linear-gradient(135deg,#F59E0B,#E63B2E)',text:'Kenya · Business Empowerment · Business support opportunity: ₦500,000.',time:'2 mins ago · Verified activity'},
-{name:'Kwame B.',initials:'KB',color:'linear-gradient(135deg,#16A34A,#0E5A7A)',text:'Ghana · Anonymous Aid · School-fees assistance: Application received.',time:'4 mins ago · Verified activity'},
-{name:'Chiamaka E.',initials:'CE',color:'linear-gradient(135deg,#7C3AED,#E63B2E)',text:'Nigeria · Post What You Eat · Eligible food-post reward: ₦2,500.',time:'6 mins ago · Verified activity'},
-{name:'Fatima S.',initials:'FS',color:'linear-gradient(135deg,#EC4899,#F59E0B)',text:'Nigeria · Rent Relief · Rent-support pathway: Application in review.',time:'8 mins ago · Verified activity'},
-{name:'Brian M.',initials:'BM',color:'linear-gradient(135deg,#0E5A7A,#16A34A)',text:'Kenya · Impactra Workline · Part-time opportunity available.',time:'11 mins ago · Verified activity'},
-{name:'Grace A.',initials:'GA',color:'linear-gradient(135deg,#F97316,#7C3AED)',text:'Ghana · Food Streak · Qualifying streak reward: ₦500.',time:'13 mins ago · Verified activity'},
-{name:'Ibrahim Y.',initials:'IY',color:'linear-gradient(135deg,#071F35,#0E7C86)',text:'Nigeria · Business Empowerment · Entrepreneur support: ₦500,000.',time:'15 mins ago · Verified activity'},
-{name:'Mary W.',initials:'MW',color:'linear-gradient(135deg,#E63B2E,#F59E0B)',text:'Uganda · Anonymous Aid · Medical-bills assistance: Application received.',time:'17 mins ago · Verified activity'},
-{name:'Tunde A.',initials:'TA',color:'linear-gradient(135deg,#16A34A,#F59E0B)',text:'Nigeria · Community Tasks · Task completed successfully.',time:'19 mins ago · Verified activity'},
-{name:'Zainab H.',initials:'ZH',color:'linear-gradient(135deg,#0E7C86,#7C3AED)',text:'Nigeria · Scholarship · Scholarship application submitted.',time:'21 mins ago · Verified activity'},
-{name:'Peter N.',initials:'PN',color:'linear-gradient(135deg,#F59E0B,#16A34A)',text:'Cameroon · Impactra Workline · Online role application received.',time:'24 mins ago · Verified activity'},
-{name:'Blessing O.',initials:'BO',color:'linear-gradient(135deg,#EC4899,#7C3AED)',text:'Nigeria · Post What You Eat · Eligible food-post reward: ₦5,000.',time:'26 mins ago · Verified activity'},
-{name:'Samuel K.',initials:'SK',color:'linear-gradient(135deg,#0B4F7C,#22C55E)',text:'Ghana · Rent Relief · Housing-support guidance received.',time:'28 mins ago · Verified activity'},
-{name:'Halima B.',initials:'HB',color:'linear-gradient(135deg,#F97316,#E63B2E)',text:'Nigeria · Bills Assistance · Utility-bills support: In review.',time:'31 mins ago · Verified activity'},
-{name:'David M.',initials:'DM',color:'linear-gradient(135deg,#334155,#0E7C86)',text:'South Africa · Business Empowerment · Business plan submitted.',time:'34 mins ago · Verified activity'},
-{name:'Esther I.',initials:'EI',color:'linear-gradient(135deg,#A855F7,#EC4899)',text:'Nigeria · Food & Rewards · Food credits updated.',time:'37 mins ago · Verified activity'},
-{name:'Yusuf A.',initials:'YA',color:'linear-gradient(135deg,#15803D,#071F35)',text:'Nigeria · Impactra Workline · Full-time opportunity: ₦200,000/month.',time:'40 mins ago · Verified activity'},
-{name:'Ngozi C.',initials:'NC',color:'linear-gradient(135deg,#E63B2E,#7C3AED)',text:'Nigeria · Anonymous Aid · School-fees assistance: In review.',time:'43 mins ago · Verified activity'},
-{name:'Kevin O.',initials:'KO',color:'linear-gradient(135deg,#0284C7,#16A34A)',text:'Kenya · Community Tasks · New activity joined.',time:'46 mins ago · Verified activity'},
-{name:'Aisha M.',initials:'AM',color:'linear-gradient(135deg,#F59E0B,#EC4899)',text:'Tanzania · Scholarship · Application documents received.',time:'49 mins ago · Verified activity'},
-{name:'Emeka N.',initials:'EN',color:'linear-gradient(135deg,#071F35,#F97316)',text:'Nigeria · Rent Relief · Rent-support pathway: ₦500,000 band.',time:'52 mins ago · Verified activity'},
-{name:'Sarah J.',initials:'SJ',color:'linear-gradient(135deg,#0E7C86,#EC4899)',text:'United Kingdom · Impactra Workline · Part-time opportunity available.',time:'55 mins ago · Verified activity'},
-{name:'Michael T.',initials:'MT',color:'linear-gradient(135deg,#475569,#F59E0B)',text:'United States · Community Support · Programme information received.',time:'58 mins ago · Verified activity'},
-{name:'Funke A.',initials:'FA',color:'linear-gradient(135deg,#DB2777,#F97316)',text:'Nigeria · Post What You Eat · Food streak maintained.',time:'1 hr ago · Verified activity'},
-{name:'Joseph E.',initials:'JE',color:'linear-gradient(135deg,#16A34A,#0284C7)',text:'Ghana · Business Empowerment · Funding application in review.',time:'1 hr ago · Verified activity'},
-{name:'Ruth D.',initials:'RD',color:'linear-gradient(135deg,#7C2D12,#F59E0B)',text:'Nigeria · Bills Assistance · Support request received.',time:'1 hr ago · Verified activity'},
-{name:'Abdul R.',initials:'AR',color:'linear-gradient(135deg,#065F46,#F59E0B)',text:'Nigeria · Impactra Workline · Application shortlisted for review.',time:'2 hrs ago · Verified activity'},
-{name:'Mercy L.',initials:'ML',color:'linear-gradient(135deg,#9333EA,#0284C7)',text:'Kenya · Food & Rewards · Restaurant order placed with credits.',time:'2 hrs ago · Verified activity'},
-{name:'Victor O.',initials:'VO',color:'linear-gradient(135deg,#0F766E,#E63B2E)',text:'Nigeria · Community Tasks · Referral activity recorded.',time:'2 hrs ago · Verified activity'},
-{name:'Hannah S.',initials:'HS',color:'linear-gradient(135deg,#F43F5E,#F59E0B)',text:'South Africa · Scholarship · Scholarship guidance received.',time:'2 hrs ago · Verified activity'},
-{name:'Olumide B.',initials:'OB',color:'linear-gradient(135deg,#1D4ED8,#16A34A)',text:'Nigeria · Business Empowerment · Entrepreneur programme joined.',time:'3 hrs ago · Verified activity'},
-{name:'Cynthia N.',initials:'CN',color:'linear-gradient(135deg,#C026D3,#F97316)',text:'Cameroon · Anonymous Aid · Assistance request received.',time:'3 hrs ago · Verified activity'},
-{name:'George K.',initials:'GK',color:'linear-gradient(135deg,#0369A1,#7C3AED)',text:'Uganda · Rent Relief · Eligibility check completed.',time:'3 hrs ago · Verified activity'},
-{name:'Precious U.',initials:'PU',color:'linear-gradient(135deg,#EAB308,#16A34A)',text:'Nigeria · Food Streak · Qualifying streak reward: ₦250.',time:'4 hrs ago · Verified activity'},
-{name:'Ahmed F.',initials:'AF',color:'linear-gradient(135deg,#0E5A7A,#E63B2E)',text:'Egypt · Impactra Workline · Remote opportunity application received.',time:'4 hrs ago · Verified activity'}
+{name:'Daniel O.',initials:'DO',color:'linear-gradient(135deg,#0E7C86,#071F35)',text:'🇳🇬 Nigeria · Impactra Workline · Full-time opportunity: ₦150,000–₦200,000/month.',time:'Just now · Verified activity'},
+{name:'Amina K.',initials:'AK',color:'linear-gradient(135deg,#F59E0B,#E63B2E)',text:'🇰🇪 Kenya · Business Empowerment · Business support opportunity: ₦500,000.',time:'2 mins ago · Verified activity'},
+{name:'Kwame B.',initials:'KB',color:'linear-gradient(135deg,#16A34A,#0E5A7A)',text:'🇬🇭 Ghana · Anonymous Aid · School-fees assistance: Application received.',time:'4 mins ago · Verified activity'},
+{name:'Chiamaka E.',initials:'CE',color:'linear-gradient(135deg,#7C3AED,#E63B2E)',text:'🇳🇬 Nigeria · Post What You Eat · Eligible food-post reward: ₦2,500.',time:'6 mins ago · Verified activity'},
+{name:'Fatima S.',initials:'FS',color:'linear-gradient(135deg,#EC4899,#F59E0B)',text:'🇳🇬 Nigeria · Rent Relief · Application in review.',time:'8 mins ago · Verified activity'},
+{name:'Brian M.',initials:'BM',color:'linear-gradient(135deg,#0E5A7A,#16A34A)',text:'🇰🇪 Kenya · Impactra Workline · Part-time opportunity available.',time:'11 mins ago · Verified activity'},
+{name:'Grace A.',initials:'GA',color:'linear-gradient(135deg,#F97316,#7C3AED)',text:'🇬🇭 Ghana · Food Streak · Qualifying streak reward: ₦500.',time:'13 mins ago · Verified activity'},
+{name:'Ibrahim Y.',initials:'IY',color:'linear-gradient(135deg,#071F35,#0E7C86)',text:'🇳🇬 Nigeria · Business Empowerment · Entrepreneur support: ₦500,000.',time:'15 mins ago · Verified activity'},
+{name:'Mary W.',initials:'MW',color:'linear-gradient(135deg,#E63B2E,#F59E0B)',text:'🇺🇬 Uganda · Anonymous Aid · Medical-bills assistance: Application received.',time:'17 mins ago · Verified activity'},
+{name:'Tunde A.',initials:'TA',color:'linear-gradient(135deg,#16A34A,#F59E0B)',text:'🇳🇬 Nigeria · Community Tasks · Task completed successfully.',time:'19 mins ago · Verified activity'},
+{name:'Zainab H.',initials:'ZH',color:'linear-gradient(135deg,#0E7C86,#7C3AED)',text:'🇳🇬 Nigeria · Scholarship · Application submitted.',time:'21 mins ago · Verified activity'},
+{name:'Peter N.',initials:'PN',color:'linear-gradient(135deg,#F59E0B,#16A34A)',text:'🇨🇲 Cameroon · Impactra Workline · Online role application received.',time:'24 mins ago · Verified activity'},
+{name:'Blessing O.',initials:'BO',color:'linear-gradient(135deg,#EC4899,#7C3AED)',text:'🇳🇬 Nigeria · Post What You Eat · Eligible food-post reward: ₦5,000.',time:'26 mins ago · Verified activity'},
+{name:'Samuel K.',initials:'SK',color:'linear-gradient(135deg,#0B4F7C,#22C55E)',text:'🇬🇭 Ghana · Rent Relief · Housing-support guidance received.',time:'28 mins ago · Verified activity'},
+{name:'Halima B.',initials:'HB',color:'linear-gradient(135deg,#F97316,#E63B2E)',text:'🇳🇬 Nigeria · Bills Assistance · Utility-bills support: In review.',time:'31 mins ago · Verified activity'},
+{name:'David M.',initials:'DM',color:'linear-gradient(135deg,#334155,#0E7C86)',text:'🇿🇦 South Africa · Business Empowerment · Business plan submitted.',time:'34 mins ago · Verified activity'},
+{name:'Esther I.',initials:'EI',color:'linear-gradient(135deg,#A855F7,#EC4899)',text:'🇳🇬 Nigeria · Food & Rewards · Food credits updated.',time:'37 mins ago · Verified activity'},
+{name:'Yusuf A.',initials:'YA',color:'linear-gradient(135deg,#15803D,#071F35)',text:'🇳🇬 Nigeria · Impactra Workline · Full-time opportunity: ₦200,000/month.',time:'40 mins ago · Verified activity'},
+{name:'Ngozi C.',initials:'NC',color:'linear-gradient(135deg,#E63B2E,#7C3AED)',text:'🇳🇬 Nigeria · Anonymous Aid · School-fees assistance: In review.',time:'43 mins ago · Verified activity'},
+{name:'Kevin O.',initials:'KO',color:'linear-gradient(135deg,#0284C7,#16A34A)',text:'🇰🇪 Kenya · Community Tasks · New activity joined.',time:'46 mins ago · Verified activity'},
+{name:'Aisha M.',initials:'AM',color:'linear-gradient(135deg,#F59E0B,#EC4899)',text:'🇹🇿 Tanzania · Scholarship · Application documents received.',time:'49 mins ago · Verified activity'},
+{name:'Emeka N.',initials:'EN',color:'linear-gradient(135deg,#071F35,#F97316)',text:'🇳🇬 Nigeria · Rent Relief · Rent-support pathway: ₦500,000 band.',time:'52 mins ago · Verified activity'},
+{name:'Sarah J.',initials:'SJ',color:'linear-gradient(135deg,#0E7C86,#EC4899)',text:'🇬🇧 United Kingdom · Impactra Workline · Part-time opportunity available.',time:'55 mins ago · Verified activity'},
+{name:'Michael T.',initials:'MT',color:'linear-gradient(135deg,#475569,#F59E0B)',text:'🇺🇸 United States · Community Support · Programme information received.',time:'58 mins ago · Verified activity'},
+{name:'Funke A.',initials:'FA',color:'linear-gradient(135deg,#DB2777,#F97316)',text:'🇳🇬 Nigeria · Post What You Eat · Food streak maintained.',time:'1 hr ago · Verified activity'},
+{name:'Joseph E.',initials:'JE',color:'linear-gradient(135deg,#16A34A,#0284C7)',text:'🇬🇭 Ghana · Business Empowerment · Funding application in review.',time:'1 hr ago · Verified activity'},
+{name:'Ruth D.',initials:'RD',color:'linear-gradient(135deg,#7C2D12,#F59E0B)',text:'🇳🇬 Nigeria · Bills Assistance · Support request received.',time:'1 hr ago · Verified activity'},
+{name:'Abdul R.',initials:'AR',color:'linear-gradient(135deg,#065F46,#F59E0B)',text:'🇳🇬 Nigeria · Impactra Workline · Application shortlisted for review.',time:'2 hrs ago · Verified activity'},
+{name:'Mercy L.',initials:'ML',color:'linear-gradient(135deg,#9333EA,#0284C7)',text:'🇰🇪 Kenya · Food & Rewards · Restaurant order placed with credits.',time:'2 hrs ago · Verified activity'},
+{name:'Victor O.',initials:'VO',color:'linear-gradient(135deg,#0F766E,#E63B2E)',text:'🇳🇬 Nigeria · Community Tasks · Referral activity recorded.',time:'2 hrs ago · Verified activity'},
+{name:'Hannah S.',initials:'HS',color:'linear-gradient(135deg,#F43F5E,#F59E0B)',text:'🇿🇦 South Africa · Scholarship · Guidance received.',time:'2 hrs ago · Verified activity'},
+{name:'Olumide B.',initials:'OB',color:'linear-gradient(135deg,#1D4ED8,#16A34A)',text:'🇳🇬 Nigeria · Business Empowerment · Entrepreneur programme joined.',time:'3 hrs ago · Verified activity'},
+{name:'Cynthia N.',initials:'CN',color:'linear-gradient(135deg,#C026D3,#F97316)',text:'🇨🇲 Cameroon · Anonymous Aid · Assistance request received.',time:'3 hrs ago · Verified activity'},
+{name:'George K.',initials:'GK',color:'linear-gradient(135deg,#0369A1,#7C3AED)',text:'🇺🇬 Uganda · Rent Relief · Eligibility check completed.',time:'3 hrs ago · Verified activity'},
+{name:'Precious U.',initials:'PU',color:'linear-gradient(135deg,#EAB308,#16A34A)',text:'🇳🇬 Nigeria · Food Streak · Qualifying streak reward: ₦250.',time:'4 hrs ago · Verified activity'},
+{name:'Ahmed F.',initials:'AF',color:'linear-gradient(135deg,#0E5A7A,#E63B2E)',text:'🇪🇬 Egypt · Impactra Workline · Remote opportunity application received.',time:'4 hrs ago · Verified activity'}
 ];
-
 function shuffleToasts(){
 for(let i=toasts.length-1;i>0;i--){
 const j=Math.floor(Math.random()*(i+1));
@@ -425,16 +357,13 @@ const j=Math.floor(Math.random()*(i+1));
 }
 }
 shuffleToasts();
-
 let ti=parseInt(localStorage.getItem('impactraToastIndex')||'0');
 if(isNaN(ti)||ti>=toasts.length)ti=0;
 let timer,side=localStorage.getItem('impactraToastSide')||'left';
 const toast=document.getElementById('toast');
-
 function showToast(){
 if(ti>=toasts.length){ti=0;shuffleToasts();}
-const t=toasts[ti];
-ti++;
+const t=toasts[ti];ti++;
 localStorage.setItem('impactraToastIndex',ti);
 side=(side==='left')?'right':'left';
 localStorage.setItem('impactraToastSide',side);
