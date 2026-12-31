@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071F35">
+<title>Dashboard | Impactra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071F35;--blue:#0B4F7C;--gold:#F59E0B;--gold2:#FFC24D;--red:#E63B2E;--cream:#FFF8EC;--card:#fff;--muted:#5F7285;--border:#EBDDC2;--green:#16A34A;--shadow:0 14px 36px rgba(7,31,53,.09)}
+body.dark{--cream:#071726;--card:#0B2438;--navy:#fff;--muted:#B9C9D6;--border:#1D3D55}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--cream);color:#1E3448;overflow-x:hidden;padding-bottom:110px;transition:.3s;-webkit-font-smoothing:antialiased}
+body.dark{color:#EAF4F8}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}img{max-width:100%;display:block}
+button:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.5);outline-offset:3px}
+.wrap{width:min(620px,calc(100% - 36px));margin:auto}
+.top{padding:22px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.user{display:flex;align-items:center;gap:13px;min-width:0}
+.avatar{width:50px;height:50px;flex:0 0 50px;border-radius:50%;background:linear-gradient(135deg,#0B4F7C,#071F35);color:#fff;display:grid;place-items:center;font-family:Manrope;font-size:20px;font-weight:800;overflow:hidden;border:2px solid #DCEBF2}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.greet{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.name{font-family:Manrope;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.top-actions{display:flex;gap:9px;flex-shrink:0}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--navy);font-size:19px;display:grid;place-items:center}
+.icon-btn:active{transform:scale(.94)}
+.pending{margin-top:22px;background:#FFF3D6;border:1px solid #F2D48A;border-radius:15px;padding:16px 18px;display:flex;gap:13px;align-items:flex-start}
+body.dark .pending{background:#3A2B08;border-color:#6B5312}
+.pending i{width:9px;height:9px;flex:0 0 9px;margin-top:5px;border-radius:50%;background:var(--gold);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+.pending b{display:block;font-size:13px;color:#7A4A00;margin-bottom:5px}
+body.dark .pending b{color:#FFD166}
+.pending p{font-size:12px;color:#8A6D3B;line-height:1.65}
+body.dark .pending p{color:#E7D9BC}
+.wallet-slider{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding-bottom:7px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.wallet-slider::-webkit-scrollbar{display:none}
+.wallet{flex:0 0 100%;scroll-snap-align:start;background:linear-gradient(145deg,#0B4F7C,#073A63 55%,#041625);border-radius:22px;padding:25px 23px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}
+.wallet.affiliate{background:linear-gradient(145deg,#F97316,#E63B2E 55%,#7C2D12)}
+.wallet:after{content:"";position:absolute;right:-70px;bottom:-90px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 34px rgba(255,255,255,.03),0 0 0 70px rgba(255,255,255,.02);pointer-events:none}
+.wallet-top{display:flex;justify-content:space-between;gap:14px;position:relative;z-index:1}
+.wallet small{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#DCEBF2}
+.balance{font-family:Manrope;font-size:clamp(32px,8vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.2;margin-top:9px}
+.wallet-sub{font-size:11px;color:#B9C9D6;margin-top:6px}
+.country-pill{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 11px;border-radius:99px;font-size:10px;font-weight:800;white-space:nowrap}
+.currency{display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3px;margin-top:10px}
+.currency button{border:0;background:transparent;color:#DCEBF2;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800}
+.currency button.active{background:#fff;color:#071F35}
+.wallet-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:27px;position:relative;z-index:1}
+.cards{font-size:11px;font-weight:800;letter-spacing:.5px;color:#fff}.cards span{color:#FFC24D}
+.activate{border:0;border-radius:11px;padding:13px 15px;background:#fff;color:#071F35;font-size:10px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.wallet-dots{display:flex;justify-content:center;gap:7px;margin-top:11px}
+.wallet-dots span{width:7px;height:7px;border-radius:99px;background:#D8C7A3;transition:.3s}
+.wallet-dots span.active{width:23px;background:#0B4F7C}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:23px}
+.quick button{background:transparent;border:0;text-align:center;color:var(--navy);padding:3px 0}
+.quick i{width:55px;height:55px;margin:0 auto 9px;border-radius:16px;display:grid;place-items:center;background:var(--card);border:1px solid var(--border);font-style:normal;font-size:20px;box-shadow:0 7px 20px rgba(7,31,53,.05)}
+.quick span{display:block;font-size:12px;font-weight:600}
+.referral-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 20px;margin-top:26px;box-shadow:0 8px 25px rgba(7,31,53,.045)}
+.referral-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.referral-head h2{font-family:Manrope;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.3px;margin-bottom:6px}
+.referral-head p{font-size:12px;color:var(--muted);line-height:1.7}
+.referral-icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:linear-gradient(135deg,var(--gold2),#F97316);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800}
+.link-box{display:flex;gap:9px;margin-top:18px}
+.link-box input{flex:1;min-width:0;padding:14px 13px;border:1px solid var(--border);border-radius:11px;background:var(--cream);color:var(--navy);font-size:12px;outline:none}
+.copy-btn{border:0;border-radius:11px;padding:0 18px;background:linear-gradient(135deg,var(--blue),#071F35);color:#fff;font-weight:800;font-size:12px;white-space:nowrap}
+.section{margin-top:34px}
+.section-head,.activity-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.section-head h2{font-family:Manrope;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.4px}
+.activity-head h2{font-family:Manrope;font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+.swipe,.activity-head span{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--muted);white-space:nowrap}
+.explore{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 13px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.explore::-webkit-scrollbar{display:none}
+.explore-card{flex:0 0 100%;scroll-snap-align:start;border-radius:20px;padding:26px 23px;color:#fff;min-height:210px;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(7,31,53,.12)}
+.explore-card:after{content:"";position:absolute;right:-45px;top:22px;width:165px;height:165px;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);pointer-events:none}
+.explore-card .icon{position:absolute;right:25px;top:55px;font-size:53px;z-index:1}
+.explore-card small{font-size:9px;font-weight:800;letter-spacing:1.5px;opacity:.9}
+.explore-card h3{font-family:Manrope;font-size:25px;font-weight:800;line-height:1.25;letter-spacing:-.5px;max-width:290px;margin:12px 0 9px;position:relative;z-index:1}
+.explore-card p{font-size:12px;line-height:1.7;color:rgba(255,255,255,.9);max-width:290px;position:relative;z-index:1}
+.explore-card button{margin-top:18px;border:0;border-radius:99px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),#F97316);color:#fff;font-size:11px;font-weight:800;position:relative;z-index:1}
+.activity{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:7px 19px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:4px}
+.row small{font-size:11px;color:var(--muted);line-height:1.5}
+.amount{font-family:Manrope;font-weight:800;font-size:13px;color:var(--green);white-space:nowrap}
+.new{display:inline-block;font-size:9px;font-weight:800;color:#15803D;background:#DCFCE7;padding:4px 7px;border-radius:99px}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:200;width:min(560px,calc(100% - 32px));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:24px;padding:7px;box-shadow:0 15px 40px rgba(7,31,53,.16);display:grid;grid-template-columns:repeat(3,1fr)}
+body.dark .bottom{background:rgba(11,36,56,.96)}
+.bottom button{border:0;background:transparent;color:#94A3B8;font-size:19px;line-height:1;padding:10px 4px;border-radius:17px}
+.bottom small{display:block;font-size:10px;font-weight:700;margin-top:5px}
+.bottom button.active{background:linear-gradient(135deg,#0B4F7C,#071F35);color:#fff}
+.drawer{position:fixed;inset:0;z-index:300;background:rgba(4,22,37,.55);display:none}
+.drawer.open{display:block}
+.drawer-box{width:min(340px,88vw);height:100%;background:#FFFDF6;padding:23px 19px;overflow-y:auto;animation:slide .3s ease}
+body.dark .drawer-box{background:#0B2438}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:none}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.drawer-head img{width:58px;height:58px;object-fit:cover;object-position:left center}
+.close-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--navy);font-size:16px}
+.drawer-label{font-size:9px;font-weight:800;letter-spacing:1.7px;color:var(--muted);margin:22px 4px 9px}
+.drawer-box>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:13px 11px;border-radius:11px;font-size:12.5px;font-weight:600;color:var(--navy)}
+.drawer-box>button:hover,.drawer-box>button.active{background:#EAF4FB}
+body.dark .drawer-box>button:hover,body.dark .drawer-box>button.active{background:#123653}
+.drawer-box>button span:last-child{color:#94A3B8}
+.signout{color:var(--red)!important}
+.modal{position:fixed;inset:0;z-index:400;background:rgba(4,22,37,.78);backdrop-filter:blur(4px);display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal-box{background:#FFFDF6;border-radius:22px;padding:29px 23px;width:min(440px,100%);max-height:88vh;overflow-y:auto;animation:pop .3s ease;color:#1E3448;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h2{font-family:Manrope;font-size:24px;font-weight:800;color:#071F35;margin-bottom:9px;letter-spacing:-.4px}
+.modal-box p{font-size:12.5px;color:#5F7285;line-height:1.8}
+.pay-row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid #EBDDC2;border-radius:12px;padding:14px;margin-top:12px;font-size:12px}
+.pay-row span{color:#5F7285}.pay-row b{color:#071F35;text-align:right}
+.btn{width:100%;border:0;border-radius:12px;padding:15px;margin-top:20px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--gold2),#F97316)}
+.close{width:100%;margin-top:12px;border:1px solid #EBDDC2;background:#fff;color:#071F35;border-radius:12px;padding:14px;font-weight:800}
+.top-toast{position:fixed;top:82px;left:50%;transform:translate(-50%,-18px);z-index:350;width:min(560px,calc(100% - 32px));background:#fff;border:1px solid rgba(7,31,53,.08);border-radius:15px;padding:13px 40px 13px 13px;box-shadow:0 15px 40px rgba(7,31,53,.18);display:flex;gap:11px;align-items:center;opacity:0;pointer-events:none;transition:.4s}
+.top-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.t-icon{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#EAF4FB;color:#0B4F7C;display:grid;place-items:center;font-weight:800}
+.top-toast b{font-size:12px;color:#071F35}
+.top-toast p{font-size:11.5px;color:#425A6E;line-height:1.5}
+.top-toast p b{color:#16A34A}
+.top-toast small{font-size:10px;color:#94A3B8}
+.toast-close{position:absolute;right:10px;top:9px;border:0;background:transparent;color:#94A3B8;font-size:15px}
+.mini-toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);z-index:500;background:#071F35;color:#fff;padding:13px 17px;border-radius:12px;font-size:12px;font-weight:700;width:min(430px,calc(100% - 32px));text-align:center;opacity:0;pointer-events:none;transition:.3s;line-height:1.6;box-shadow:0 8px 25px rgba(7,31,53,.2)}
+.mini-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.wrap{width:min(620px,calc(100% - 48px))}.top{padding-top:26px}.wallet{padding:28px 26px}.explore-card{padding:29px 26px}}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}.link-box{flex-direction:column}.copy-btn{padding:14px}.explore-card h3{font-size:24px}}
+@media(max-width:420px){.top{padding-top:18px}.avatar{width:46px;height:46px;flex-basis:46px}.name{font-size:18px;max-width:150px}.icon-btn{width:41px;height:41px}.wallet{padding:22px 18px;border-radius:19px}.wallet-top{gap:9px}.wallet small{font-size:8px;letter-spacing:1.2px}.balance{font-size:32px}.country-pill{font-size:9px;padding:7px 8px}.currency button{padding:6px 10px}.wallet-bottom{margin-top:23px}.activate{padding:12px 11px;font-size:9px}.cards{font-size:10px}.quick{gap:8px}.quick i{width:51px;height:51px}.referral-card{padding:19px 16px}.section-head h2{font-size:18px}.swipe{font-size:8px;letter-spacing:.8px}.explore-card{padding:23px 19px;min-height:205px}.explore-card h3{font-size:22px;max-width:250px}.explore-card .icon{right:18px;font-size:46px}.activity-head h2{font-size:16px}.activity{padding-left:15px;padding-right:15px}}
+@media(max-width:350px){.wrap{width:calc(100% - 26px)}.name{max-width:125px}.top-actions{gap:6px}.wallet{padding:20px 15px}.balance{font-size:29px}.country-pill{font-size:8px}.activate{padding:11px 8px;font-size:8px}.cards{font-size:9px}.section-head,.activity-head{align-items:flex-start;flex-direction:column;gap:5px}.row{gap:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="user"><div class="avatar" id="avatar">M</div><div><div class="greet" id="greeting">Good afternoon</div><div class="name" id="firstName">Member</div></div></div>
+<div class="top-actions"><button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☾</button><button class="icon-btn" onclick="openDrawer()">☰</button></div>
+</div>
+
+<div class="pending"><i></i><div><b>Your account is pending activation.</b><p>Activate your membership to access eligible member programmes.</p></div></div>
+
+<div class="wallet-slider" id="walletSlider">
+<div class="wallet">
+<div class="wallet-top"><div><small>TOTAL BALANCE</small><div class="balance" id="balance">₦0.00</div><div class="wallet-sub">Updated just now</div></div>
+<div style="text-align:right"><small>MEMBER WALLET</small><div style="margin-top:10px"><span class="country-pill" id="countryPill">🇳🇬 NG&nbsp; ↻</span></div>
+<div class="currency"><button class="curNGN active" onclick="setCurrency('NGN')">₦</button><button class="curUSD" onclick="setCurrency('USD')">$</button></div></div></div>
+<div class="wallet-bottom"><div class="cards">VISA&nbsp; <span>●●</span>&nbsp; verve</div><button class="activate" onclick="openModal()">ACTIVATE ACCOUNT</button></div>
+</div>
+
+<div class="wallet affiliate">
+<div class="wallet-top"><div><small>AFFILIATE BALANCE</small><div class="balance" id="affiliateBalance">₦0.00</div><div class="wallet-sub">Updated just now</div></div>
+<div style="text-align:right"><small>MEMBER WALLET</small><div style="margin-top:10px"><span class="country-pill" id="countryPill2">🇳🇬 NG&nbsp; ↻</span></div>
+<div class="currency"><button class="curNGN active" onclick="setCurrency('NGN')">₦</button><button class="curUSD" onclick="setCurrency('USD')">$</button></div></div></div>
+<div class="wallet-bottom"><div class="cards">VISA&nbsp; <span>●●</span>&nbsp; verve</div><button class="activate" onclick="openModal()">ACTIVATE ACCOUNT</button></div>
+</div>
+</div>
+<div class="wallet-dots"><span class="active" id="dot0"></span><span id="dot1"></span></div>
+
+<div class="quick">
+<button onclick="location.href='withdraw.html'"><i>↑</i><span>Withdraw</span></button>
+<button onclick="location.href='support.html'"><i>🎧</i><span>Support</span></button>
+<button onclick="location.href='work.html'"><i>▣</i><span>Work</span></button>
+</div>
+
+<div class="referral-card">
+<div class="referral-head"><div><h2>Invite & Earn</h2><p>Copy your referral link and share it with people you want to invite to Impactra.</p></div><div class="referral-icon">♙</div></div>
+<div class="link-box"><input id="referralLink" readonly><button class="copy-btn" onclick="copyReferralLink()">Copy link</button></div>
+</div>
+
+<div class="section"><div class="section-head"><h2>Explore Impactra</h2><span class="swipe">SWIPE TO EXPLORE</span></div><div class="explore" id="explore"></div></div>
+
+<div class="section"><div class="activity-head"><h2>Recent Impactra Activities</h2><span>YOUR ACCOUNT</span></div>
+<div class="activity">
+<div class="row"><div><b>Impact Bonus Credited</b><small id="bonusDate">Welcome bonus</small></div><div style="text-align:right"><span class="amount" id="bonusAmount">+₦0.00</span><br><span class="new">NEW</span></div></div>
+<div class="row"><div><b>Welcome to Impactra</b><small>Your member account has been created.</small></div><span class="new">NEW</span></div>
+</div></div>
+</div>
+
+<nav class="bottom">
+<button class="active" onclick="location.href='dashboard.html'">⌂<small>Home</small></button>
+<button onclick="location.href='food.html'">🍽<small>Food</small></button>
+<button onclick="location.href='profile.html'">♙<small>Profile</small></button>
+</nav>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeDrawer()">
+<div class="drawer-box">
+<div class="drawer-head"><img src="logo.png" alt="Impactra"><button class="close-x" onclick="closeDrawer()">✕</button></div>
+<div class="drawer-label">PROGRAMMES</div>
+<button class="active" onclick="location.href='dashboard.html'"><span>⌂&nbsp; Home</span><span>›</span></button>
+<button onclick="location.href='visibility.html'"><span>▣&nbsp; Impactra Visibility Boost</span><span>›</span></button>
+<button onclick="location.href='anonymous-aid.html'"><span>♥&nbsp; Impactra Anonymous Aid</span><span>›</span></button>
+<button onclick="location.href='food.html'"><span>🍽&nbsp; Impactra Food & Reward System</span><span>›</span></button>
+<button onclick="location.href='restaurant.html'"><span>▣&nbsp; Impactra Restaurant</span><span>›</span></button>
+<button onclick="location.href='rent-relief.html'"><span>⌂&nbsp; Impactra Rent Relief</span><span>›</span></button>
+<button onclick="location.href='business.html'"><span>▣&nbsp; Business Empowerment</span><span>›</span></button>
+<button onclick="location.href='scholarship.html'"><span>🎓&nbsp; Scholarship Application</span><span>›</span></button>
+<div class="drawer-label">ACCOUNT</div>
+<button onclick="closeDrawer();openModal()"><span>♙&nbsp; Activate Account</span><span>›</span></button>
+<button onclick="location.href='withdraw.html'"><span>↑&nbsp; Withdraw</span><span>›</span></button>
+<button onclick="location.href='referral.html'"><span>♙&nbsp; Referral</span><span>›</span></button>
+<button onclick="location.href='profile.html'"><span>♙&nbsp; Profile</span><span>›</span></button>
+<button onclick="location.href='support.html'"><span>🎧&nbsp; Support</span><span>›</span></button>
+<button class="signout" onclick="logout()"><span>↩&nbsp; Sign out</span><span>↗</span></button>
+</div>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box">
+<h2>Activate your account</h2>
+<p>Complete your <b id="modalPlan">Magnate</b> plan payment to unlock withdrawals and full member features.</p>
+<div class="pay-row"><span>Country</span><b id="payCountry">Nigeria</b></div>
+<div class="pay-row"><span>Plan</span><b id="payPlan">Magnate Plan</b></div>
+<div class="pay-row"><span>Amount</span><b id="payAmount">₦9,500</b></div>
+<div class="pay-row"><span>Welcome Bonus</span><b id="payBonus" style="color:#16A34A">₦0.00</b></div>
+<div class="pay-row"><span>Status</span><b style="color:#F59E0B">Pending activation</b></div>
+<button class="btn" onclick="miniToast('Payment page will be connected here. Your account remains pending activation.')">Proceed to payment →</button>
+<button class="close" onclick="closeModal()">Close</button>
+</div></div>
+
+<div class="top-toast" id="topToast"><div class="t-icon">♙</div><div><b id="toastName">Michael · Nigeria</b><p id="toastText"></p><small id="toastTime"></small></div><button class="toast-close" onclick="hideToast()">✕</button></div>
+<div class="mini-toast" id="miniToast"></div>
+
+<script>
+let user={},plan={plan:'Magnate',price:9500,bonus:0};
+try{user=JSON.parse(localStorage.getItem('impactraUser')||'{}')}catch(e){}
+try{plan=JSON.parse(localStorage.getItem('impactraPlan')||JSON.stringify(plan))}catch(e){}
+const countryMap={'Nigeria':['🇳🇬','NG'],'Ghana':['🇬🇭','GH'],'Kenya':['🇰🇪','KE'],'South Africa':['🇿🇦','ZA'],'Cameroon':['🇨🇲','CM'],'Uganda':['🇺🇬','UG'],'Tanzania':['🇹🇿','TZ'],'Egypt':['🇪🇬','EG'],'United Kingdom':['🇬🇧','GB'],'United States':['🇺🇸','US'],'Other':['🌍','--']};
+const userCountry=user.country||'Nigeria';
+const countryInfo=countryMap[userCountry]||['🌍','--'];
+document.getElementById('countryPill').textContent=countryInfo[0]+' '+countryInfo[1]+'  ↻';
+document.getElementById('countryPill2').textContent=countryInfo[0]+' '+countryInfo[1]+'  ↻';
+document.getElementById('payCountry').textContent=countryInfo[0]+' '+userCountry;
+
+function makeReferralCode(){
+let saved=localStorage.getItem('impactraReferralCode');
+if(saved)return saved;
+const base=(user.name||'member').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12)||'member';
+saved=base+Math.floor(1000+Math.random()*9000);
+localStorage.setItem('impactraReferralCode',saved);
+return saved;
+}
+const referralLink=location.origin+location.pathname.replace(/dashboard\.html$/,'')+'signup.html?ref='+encodeURIComponent(makeReferralCode());
+document.getElementById('referralLink').value=referralLink;
+async function copyReferralLink(){
+try{await navigator.clipboard.writeText(referralLink)}catch(e){const input=document.getElementById('referralLink');input.select();document.execCommand('copy')}
+miniToast('Referral link copied successfully.');
+}
+
+let currency=localStorage.getItem('impactraCurrency')||'NGN';
+function fmt(n){n=Number(n||0);return currency==='USD'?'$'+(n/1000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'₦'+n.toLocaleString('en-NG')}
+function fmt2(n){return currency==='USD'?fmt(n):fmt(n)+'.00'}
+function applyFigures(){
+document.getElementById('balance').textContent=fmt2(0);
+document.getElementById('affiliateBalance').textContent=fmt2(0);
+document.getElementById('bonusAmount').textContent='+'+fmt2(0);
+document.getElementById('payBonus').textContent=fmt2(0);
+document.getElementById('payAmount').textContent=fmt(plan.price);
+document.querySelectorAll('.curNGN').forEach(b=>b.classList.toggle('active',currency==='NGN'));
+document.querySelectorAll('.curUSD').forEach(b=>b.classList.toggle('active',currency==='USD'));
+}
+function setCurrency(c){currency=c;localStorage.setItem('impactraCurrency',c);applyFigures();miniToast(c==='USD'?'Showing in Dollar. ₦1,000 = $1':'Showing in Naira. $1 = ₦1,000')}
+
+const full=(user.name||'Member').trim();
+const first=full.split(' ')[0]||'Member';
+const hour=new Date().getHours();
+document.getElementById('greeting').textContent=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+document.getElementById('firstName').textContent=first;
+const photo=localStorage.getItem('impactraPhoto');
+document.getElementById('avatar').innerHTML=photo?'<img src="'+photo+'" alt="">':first.charAt(0).toUpperCase();
+document.getElementById('bonusDate').textContent=new Date().toLocaleString('en-NG');
+document.getElementById('modalPlan').textContent=plan.plan;
+document.getElementById('payPlan').textContent=plan.plan+' Plan';
+applyFigures();
+
+if(localStorage.getItem('impactraTheme')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀'}
+function toggleTheme(){const dark=document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=dark?'☀':'☾';localStorage.setItem('impactraTheme',dark?'dark':'light')}
+
+const walletSlider=document.getElementById('walletSlider');
+walletSlider.addEventListener('scroll',()=>{
+const index=Math.round(walletSlider.scrollLeft/(walletSlider.clientWidth+14));
+document.getElementById('dot0').classList.toggle('active',index===0);
+document.getElementById('dot1').classList.toggle('active',index===1);
+});
+
+const programmes=[
+{bg:'linear-gradient(145deg,#0B4F7C,#041625)',icon:'🏠',tag:'IMPACTRA RENT RELIEF',title:'Support for your next chapter.',text:'Explore rent support opportunities and submit your application for review.',btn:'Explore Rent Relief',page:'rent-relief.html'},
+{bg:'linear-gradient(145deg,#F97316,#E63B2E)',icon:'🔐',tag:'BUSINESS EMPOWERMENT',title:'Take your business idea further.',text:'Discover business support opportunities and application requirements.',btn:'Explore Business Empowerment',page:'business.html'},
+{bg:'linear-gradient(145deg,#16A34A,#065F46)',icon:'🎓',tag:'SCHOLARSHIP OPPORTUNITIES',title:'Make room for what comes next.',text:'Review scholarship information and available programme pathways.',btn:'Explore Scholarship',page:'scholarship.html'},
+{bg:'linear-gradient(145deg,#0B4F7C,#071F35)',icon:'🍲',tag:'FOOD & REWARD SYSTEM',title:'Your food can be more than a picture.',text:'Explore meal sharing, food streaks and reward programme details.',btn:'Explore Food & Rewards',page:'food.html'},
+{bg:'linear-gradient(145deg,#0E7C86,#071F35)',icon:'♥',tag:'ANONYMOUS AID',title:'Help when you need it most.',text:'Request assistance with medical bills, school fees, rent and utilities.',btn:'Explore Anonymous Aid',page:'anonymous-aid.html'},
+{bg:'linear-gradient(145deg,#7C3AED,#071F35)',icon:'▣',tag:'IMPACTRA WORKLINE',title:'Work opportunities that count.',text:'Discover online work opportunities and follow a clear application process.',btn:'Explore Workline',page:'work.html'}
+];
+const explore=document.getElementById('explore');
+explore.innerHTML=programmes.map(p=>`<div class="explore-card" style="background:${p.bg}"><div class="icon">${p.icon}</div><small>${p.tag}</small><h3>${p.title}</h3><p>${p.text}</p><button onclick="location.href='${p.page}'">${p.btn}</button></div>`).join('');
+let slide=0;
+setInterval(()=>{slide=(slide+1)%programmes.length;explore.scrollTo({left:slide*(explore.clientWidth+14),behavior:'smooth'})},5200);
+
+function openDrawer(){document.getElementById('drawer').classList.add('open')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+let miniTimer;
+function miniToast(text){const el=document.getElementById('miniToast');el.textContent=text;el.classList.add('show');clearTimeout(miniTimer);miniTimer=setTimeout(()=>el.classList.remove('show'),4000)}
+function logout(){localStorage.removeItem('impactraLoggedIn');location.href='signup.html?tab=signin'}
+
+const toasts=[
+{name:'Michael · Nigeria',text:'Food Streak reward · <b>+₦15,000</b>',time:'Just now'},
+{name:'Sandra · Ghana',text:'Rent Relief programme · <b>+₦200,000</b>',time:'2 mins ago'},
+{name:'Brian · Kenya',text:'Daily Member Reward programme · <b>+5,000KSh</b>',time:'4 mins ago'},
+{name:'Blessing · Port Harcourt, Nigeria',text:'Business Empowerment programme · <b>+₦500,000</b>',time:'9 mins ago'},
+{name:'Grace · Nigeria',text:'Scholarship programme · Cambridge University Approved',time:'9 mins ago'},
+{name:'Daniel · Nairobi, Kenya',text:'Food Streak reward · Shared meals and claimed rewards',time:'10 mins ago'},
+{name:'Amina · Accra, Ghana',text:'Rent Relief · Account credited',time:'12 mins ago'},
+{name:'Chinedu · Lagos, Nigeria',text:'Daily Member Reward programme · <b>₦5,000</b>',time:'15 mins ago'},
+{name:'Peter · Mombasa, Kenya',text:'Business Empowerment programme · Application Approved',time:'19 mins ago'},
+{name:'Fatima · Abuja, Nigeria',text:'Scholarship programme · Applied for Manchester University',time:'20 mins ago'},
+{name:'Kwame · Kumasi, Ghana',text:'Food Streak programme · Meal sharing activity',time:'23 mins ago'},
+{name:'Olivia · London, United Kingdom',text:'Impactra member rewards · New programme information',time:'26 mins ago'},
+{name:'Daniel · Lagos, Nigeria',text:'Rent Relief approved · <b>+₦300,000</b>',time:'29 mins ago'},
+{name:'Esther · Enugu, Nigeria',text:'Business Empowerment application approved · <b>₦450,000</b>',time:'31 mins ago'},
+{name:'Mercy · Nairobi, Kenya',text:'Member reward credited · <b>+KSh 5,000</b>',time:'37 mins ago'},
+{name:'David · Abuja, Nigeria',text:'Withdrawal request placed · Pending processing',time:'40 mins ago'},
+{name:'Ama · Kumasi, Ghana',text:'Business Empowerment application submitted · Under review',time:'43 mins ago'}
+];
+let ti=0,hideTimer;
+const topToast=document.getElementById('topToast');
+function showToast(){
+const t=toasts[ti++%toasts.length];
+document.getElementById('toastName').textContent=t.name;
+document.getElementById('toastText').innerHTML=t.text;
+document.getElementById('toastTime').textContent=t.time;
+topToast.classList.add('show');
+clearTimeout(hideTimer);
+hideTimer=setTimeout(hideToast,7000);
+}
+function hideToast(){topToast.classList.remove('show')}
+
+/* POP-UP EVERY 15 SECONDS */
+setInterval(showToast,15000);
+</script>
+</body>
+</html>
