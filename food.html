@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071F35">
+<title>Food | Impactra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071F35;--blue:#0B4F7C;--gold:#F59E0B;--gold2:#FFC24D;--red:#E63B2E;--cream:#FFF8EC;--card:#fff;--muted:#5F7285;--border:#EBDDC2;--green:#16A34A;--shadow:0 14px 36px rgba(7,31,53,.09)}
+body.dark{--cream:#071726;--card:#0B2438;--navy:#fff;--muted:#B9C9D6;--border:#1D3D55}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:var(--cream);color:#1E3448;overflow-x:hidden;padding-bottom:190px;transition:.3s}
+body.dark{color:#EAF4F8}button,input,textarea{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}
+.wrap{width:min(620px,calc(100% - 36px));margin:auto}
+.top{padding:22px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.user{display:flex;align-items:center;gap:13px;min-width:0}
+.avatar{width:50px;height:50px;flex:0 0 50px;border-radius:50%;background:linear-gradient(135deg,#0B4F7C,#071F35);color:#fff;display:grid;place-items:center;font-family:Manrope;font-size:20px;font-weight:800;overflow:hidden;border:2px solid #DCEBF2}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.greet{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.name{font-family:Manrope;font-size:19px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.top-actions{display:flex;gap:9px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--navy);font-size:19px;display:grid;place-items:center}
+.hero{margin-top:20px;background:linear-gradient(145deg,#0B4F7C,#073A63 55%,#041625);border-radius:22px;padding:28px 24px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-55px;top:18px;width:175px;height:175px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.hero .icon{position:absolute;right:28px;top:58px;font-size:58px;z-index:1}
+.hero small{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#FFD166}
+.hero h1{font-family:Manrope;font-size:30px;font-weight:800;letter-spacing:-.7px;margin:12px 0 9px;position:relative;z-index:1}
+.hero p{font-size:12.5px;color:#DCEBF2;line-height:1.75;max-width:330px;position:relative;z-index:1}
+.currency-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px}
+.currency-row b{font-family:Manrope;font-size:18px;color:var(--navy)}
+.currency{display:flex;background:var(--card);border:1px solid var(--border);border-radius:99px;padding:3px}
+.currency button{border:0;background:transparent;color:var(--muted);padding:8px 15px;border-radius:99px;font-size:13px;font-weight:800}
+.currency button.active{background:#071F35;color:#fff}
+.cats{display:flex;gap:9px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--navy);padding:11px 16px;border-radius:99px;font-size:12px;font-weight:700}
+.cats button.active{background:#1D7BD8;color:#fff;border-color:#1D7BD8}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.food-card{background:var(--card);border:2px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 25px rgba(7,31,53,.045);cursor:pointer;transition:.25s}
+.food-card.selected{border-color:#1D7BD8;box-shadow:0 12px 30px rgba(29,123,216,.22)}
+.food-img{height:148px;background:linear-gradient(135deg,#FDE9BE,#FAD98A);display:grid;place-items:center;font-size:46px;overflow:hidden}
+.food-img img{width:100%;height:100%;object-fit:cover}
+.food-body{padding:15px}
+.food-body b{display:block;font-size:13px;color:var(--navy);line-height:1.45;min-height:38px}
+.food-body span{display:block;color:#1D7BD8;font-weight:800;font-size:13px;margin:8px 0 4px}
+.qty{display:none;justify-content:flex-end;align-items:center;gap:14px;margin-top:10px}
+.food-card.selected .qty{display:flex}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#EAF4FB;color:#1D7BD8;font-size:18px;font-weight:800;display:grid;place-items:center}
+.qty strong{font-size:14px;color:var(--navy);min-width:16px;text-align:center}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px 22px;margin-top:26px;box-shadow:0 8px 25px rgba(7,31,53,.045)}
+.card h2{font-family:Manrope;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.8}
+.btn{width:100%;border:0;border-radius:12px;padding:15px;margin-top:20px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--gold2),#F97316)}
+.cart-bar{position:fixed;left:50%;transform:translate(-50%,120px);bottom:92px;z-index:210;width:min(560px,calc(100% - 32px));background:#071F35;color:#fff;border-radius:16px;padding:14px 14px 14px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 18px 45px rgba(7,31,53,.3);transition:.35s;opacity:0;pointer-events:none}
+.cart-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.cart-bar small{display:block;font-size:11px;color:#B9C9D6;margin-bottom:3px}
+.cart-bar b{font-family:Manrope;font-size:17px}
+.cart-bar button{border:0;border-radius:11px;padding:14px 18px;background:linear-gradient(135deg,var(--gold2),#F97316);color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:200;width:min(560px,calc(100% - 32px));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:24px;padding:7px;box-shadow:0 15px 40px rgba(7,31,53,.16);display:grid;grid-template-columns:repeat(3,1fr)}
+body.dark .bottom{background:rgba(11,36,56,.96)}
+.bottom button{border:0;background:transparent;color:#94A3B8;font-size:19px;line-height:1;padding:10px 4px;border-radius:17px}
+.bottom small{display:block;font-size:10px;font-weight:700;margin-top:5px}
+.bottom button.active{background:linear-gradient(135deg,#0B4F7C,#071F35);color:#fff}
+.modal{position:fixed;inset:0;z-index:400;background:rgba(4,22,37,.72);backdrop-filter:blur(4px);display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal-box{background:#FFFDF6;border-radius:22px;padding:28px 24px;width:min(480px,100%);max-height:90vh;overflow-y:auto;animation:pop .3s ease;color:#1E3448}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h2{font-family:Manrope;font-size:23px;font-weight:800;color:#071F35;margin-bottom:18px}
+.basket-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #EBDDC2;font-size:13px}
+.basket-row b{color:#071F35;line-height:1.5}
+.basket-row small{display:block;color:#5F7285;margin-top:3px}
+.basket-row span{font-weight:800;color:#071F35;white-space:nowrap}
+.total-row{display:flex;justify-content:space-between;gap:16px;padding:18px 0 4px;font-size:14px}
+.total-row b{font-family:Manrope;font-size:19px;color:#1D7BD8}
+.field{margin-top:18px}
+.field label{display:block;font-size:12px;font-weight:700;color:#071F35;margin-bottom:8px}
+.field input,.field textarea{width:100%;padding:15px;border:1px solid #EBDDC2;border-radius:12px;background:#fff;color:#071F35;outline:none;font-size:13.5px;resize:vertical}
+.field textarea{min-height:92px}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.modal-actions button{border-radius:12px;padding:15px 10px;font-size:13px;font-weight:800}
+.btn-light{border:1.5px solid #EBDDC2;background:#fff;color:#071F35}
+.btn-orange{border:0;background:linear-gradient(135deg,var(--gold2),#F97316);color:#fff}
+.pending-text{font-size:13px;color:#5F7285;line-height:1.8}
+.top-toast{position:fixed;top:82px;left:50%;transform:translate(-50%,-18px);z-index:350;width:min(560px,calc(100% - 32px));background:#fff;border:1px solid rgba(7,31,53,.08);border-radius:15px;padding:13px 40px 13px 13px;box-shadow:0 15px 40px rgba(7,31,53,.18);display:flex;gap:11px;align-items:center;opacity:0;pointer-events:none;transition:.4s}
+.top-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.t-icon{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#EAF4FB;color:#0B4F7C;display:grid;place-items:center;font-weight:800}
+.top-toast b{font-size:12px;color:#071F35}
+.top-toast p{font-size:11.5px;color:#425A6E;line-height:1.5}
+.top-toast p b{color:#16A34A}
+.top-toast small{font-size:10px;color:#94A3B8}
+.toast-close{position:absolute;right:10px;top:9px;border:0;background:transparent;color:#94A3B8;font-size:15px}
+.mini-toast{position:fixed;left:50%;bottom:176px;transform:translate(-50%,20px);z-index:500;background:#071F35;color:#fff;padding:13px 17px;border-radius:12px;font-size:12px;font-weight:700;width:min(430px,calc(100% - 32px));text-align:center;opacity:0;pointer-events:none;transition:.3s;line-height:1.6}
+.mini-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:420px){.wrap{width:calc(100% - 32px)}.name{max-width:150px}.food-img{height:132px}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="user"><div class="avatar" id="avatar">M</div><div><div class="greet" id="greeting">Good afternoon</div><div class="name" id="firstName">Member</div></div></div>
+<div class="top-actions"><button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☾</button><button class="icon-btn" onclick="location.href='dashboard.html'">⌂</button></div>
+</div>
+<div class="hero"><div class="icon">🍲</div><small>IMPACTRA RESTAURANT</small><h1>Good food, delivered</h1><p>Choose your favourites, adjust quantities and add them to your basket.</p></div>
+<div class="currency-row"><b>Restaurant Menu</b>
+<div class="currency"><button class="curNGN active" onclick="setCurrency('NGN')">₦</button><button class="curUSD" onclick="setCurrency('USD')">$</button></div>
+</div>
+<div class="cats" id="cats"></div>
+<div class="menu-grid" id="menuGrid"></div>
+<div class="card">
+<h2>Post What You Eat</h2>
+<p>Share your meal photo and build your food streak after activation. Rewards are ₦0.00 for now until backend is connected.</p>
+<button class="btn" onclick="miniToast('Post What You Eat: Activate your account to access this programme.')">Post my meal →</button>
+</div>
+</div>
+<div class="cart-bar" id="cartBar">
+<div><small id="cartCount">1 item selected</small><b id="cartTotal">₦0</b></div>
+<button onclick="openBasket()">Add to Cart →</button>
+</div>
+<nav class="bottom">
+<button onclick="location.href='dashboard.html'">⌂<small>Home</small></button>
+<button class="active" onclick="location.href='food.html'">🍽<small>Food</small></button>
+<button onclick="location.href='profile.html'">♙<small>Profile</small></button>
+</nav>
+<div class="modal" id="basketModal">
+<div class="modal-box">
+<h2>Your basket</h2>
+<div id="basketItems"></div>
+<div class="total-row"><span>Order total</span><b id="orderTotal">₦0</b></div>
+<div class="field"><label>Full name</label><input id="orderName" placeholder="Full name"></div>
+<div class="field"><label>Phone number</label><input id="orderPhone" type="tel" placeholder="Phone number"></div>
+<div class="field"><label>Full delivery address</label><textarea id="orderAddress" placeholder="Enter your full delivery address"></textarea></div>
+<div class="modal-actions">
+<button class="btn-light" onclick="closeBasket()">Continue shopping</button>
+<button class="btn-orange" onclick="placeOrder()">Place order</button>
+</div>
+</div>
+</div>
+<div class="modal" id="pendingModal">
+<div class="modal-box">
+<h2>Account pending activation</h2>
+<p class="pending-text">Your order details are ready. Activate your account before you can submit a restaurant order.</p>
+<div class="modal-actions">
+<button class="btn-light" onclick="closePending()">Close</button>
+<button class="btn-orange" onclick="location.href='dashboard.html'">Activate account</button>
+</div>
+</div>
+</div>
+<div class="top-toast" id="topToast"><div class="t-icon">♙</div><div><b id="toastName">Michael · Nigeria</b><p id="toastText"></p><small id="toastTime"></small></div><button class="toast-close" onclick="hideToast()">✕</button></div>
+<div class="mini-toast" id="miniToast"></div>
+<script>
+let user={};
+try{user=JSON.parse(localStorage.getItem('impactraUser')||'{}')}catch(e){}
+const full=(user.name||'Member').trim();
+const first=full.split(' ')[0]||'Member';
+const hour=new Date().getHours();
+document.getElementById('greeting').textContent=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+document.getElementById('firstName').textContent=first;
+const photo=localStorage.getItem('impactraPhoto');
+document.getElementById('avatar').innerHTML=photo?'<img src="'+photo+'" alt="">':first.charAt(0).toUpperCase();
+document.getElementById('orderName').value=full==='Member'?'':full;
+document.getElementById('orderPhone').value=user.phone||'';
+if(localStorage.getItem('impactraTheme')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀'}
+function toggleTheme(){const dark=document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=dark?'☀':'☾';localStorage.setItem('impactraTheme',dark?'dark':'light')}
+let currency=localStorage.getItem('impactraCurrency')||'NGN';
+function fmt(n){return currency==='USD'?'$'+(n/1000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'₦'+Number(n).toLocaleString('en-NG')}
+function setCurrency(c){currency=c;localStorage.setItem('impactraCurrency',c);renderMenu();updateCartBar();miniToast(c==='USD'?'Showing in Dollar. ₦1,000 = $1':'Showing in Naira. $1 = ₦1,000')}
+const menu=[
+['Fried Rice, Grilled Chicken & Coleslaw',5500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.48.50 PM.jpeg'],
+['Amala with Ewedu & Assorted Meat',4500,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.48.50 PM (1).jpeg'],
+['Fufu with Vegetable Soup',5000,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.48.51 PM.jpeg'],
+['Beans & Fried Plantain',4000,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.48.52 PM.jpeg'],
+['Nigerian Meat Pie',3000,'Snacks','WhatsApp Image 2026-12-31 at 1.48.53 PM.jpeg'],
+['Small Chops Platter',4500,'Snacks','WhatsApp Image 2026-12-31 at 1.48.53 PM (1).jpeg'],
+['Beef Shawarma',4000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.48.54 PM.jpeg'],
+['Grilled Fish with Chips',8500,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.48.54 PM (1).jpeg'],
+['Indomie Noodles with Egg',4000,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.48.55 PM.jpeg'],
+['Special Spaghetti',5000,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.48.55 PM (1).jpeg'],
+['Spicy Fried Turkey',8000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.48.56 PM.jpeg'],
+['Peppered Chicken Wings',6500,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.48.57 PM.jpeg'],
+['Peppered Chicken Drumsticks',7000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.48.57 PM (1).jpeg'],
+['Peppered Ponmo',4000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.48.58 PM.jpeg'],
+['Pounded Yam with Vegetable Soup',5500,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.48.58 PM (1).jpeg'],
+['Eba with Vegetable Soup',4500,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.48.58 PM (2).jpeg'],
+['Crispy Fried Chicken & Chips',7000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.48.59 PM.jpeg'],
+['Mixed Topping Pizza',9000,'Pizza & Burgers','WhatsApp Image 2026-12-31 at 1.49.00 PM.jpeg'],
+['Assorted Special Pizza',10000,'Pizza & Burgers','WhatsApp Image 2026-12-31 at 1.49.00 PM (1).jpeg'],
+['Double Cheeseburger',6500,'Pizza & Burgers','WhatsApp Image 2026-12-31 at 1.49.01 PM.jpeg'],
+['Cheeseburger & Fries Combo',7500,'Pizza & Burgers','WhatsApp Image 2026-12-31 at 1.49.01 PM (1).jpeg'],
+['Glazed Spicy Chicken',7000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.02 PM.jpeg'],
+['Assorted Vegetable Soup & Swallow',5500,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.02 PM (1).jpeg'],
+['Pounded Yam with Assorted Vegetable Soup',6000,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.03 PM.jpeg'],
+['Semolina with Egusi Soup',5000,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.04 PM.jpeg'],
+['Pounded Yam with Egusi Soup',5500,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.04 PM (1).jpeg'],
+['Amala with Ewedu & Stew',4500,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.05 PM.jpeg'],
+['Assorted Meat Stew',6000,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.05 PM (1).jpeg'],
+['Boiled Yam with Fish Pepper Sauce',5000,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.05 PM (2).jpeg'],
+['Yam with Egg Sauce',4500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.06 PM.jpeg'],
+['Moi Moi with Fish & Egg',3500,'Snacks','WhatsApp Image 2026-12-31 at 1.49.06 PM (1).jpeg'],
+['Vanilla Cupcakes',3000,'Snacks','WhatsApp Image 2026-12-31 at 1.49.07 PM.jpeg'],
+['Spicy Assorted Meat Bites',6500,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.14 PM.jpeg'],
+['Puff-Puff with Custard',4000,'Snacks','WhatsApp Image 2026-12-31 at 1.49.15 PM.jpeg'],
+['Mini Sausage Corn Dogs',4500,'Snacks','WhatsApp Image 2026-12-31 at 1.49.15 PM (1).jpeg'],
+['Pancakes with Scrambled Eggs',5000,'Snacks','WhatsApp Image 2026-12-31 at 1.49.16 PM.jpeg'],
+['Sweet Crepes',4000,'Snacks','WhatsApp Image 2026-12-31 at 1.49.17 PM.jpeg'],
+['Strawberry Banana Smoothie',3500,'Drinks','WhatsApp Image 2026-12-31 at 1.49.17 PM (1).jpeg'],
+['Assorted Fruit Mocktails',4000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.18 PM.jpeg'],
+['Jollof Rice, Beef & Plantain',6000,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.19 PM.jpeg'],
+['Jollof Rice with Assorted Beef',6500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.19 PM (1).jpeg'],
+['White Rice, Beans & Stew',5000,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.20 PM.jpeg'],
+['Party Rice with Chicken & Beef',7500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.20 PM (1).jpeg'],
+['Seafood Fried Rice',8500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.20 PM (2).jpeg'],
+['Vegetable Fried Rice',7000,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.20 PM (3).jpeg'],
+['White Rice, Fish Stew & Plantain',6500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.20 PM (4).jpeg'],
+['White Rice, Assorted Stew & Plantain',6000,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.21 PM.jpeg'],
+['Pounded Yam with Assorted Vegetable Soup',5500,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.21 PM (1).jpeg'],
+['Fufu with Assorted Vegetable Soup',5500,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.21 PM (2).jpeg'],
+['Semo with Okra Soup',5000,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.21 PM (3).jpeg'],
+['Amala with Ewedu & Assorted Soup',5000,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.22 PM.jpeg'],
+['Eba with Vegetable Soup',5000,'Swallow & Soups','WhatsApp Image 2026-12-31 at 1.49.22 PM (1).jpeg'],
+['Beef Suya Skewers',7000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.22 PM (2).jpeg'],
+['Grilled Chicken & Roasted Plantain',8000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.22 PM (3).jpeg'],
+['Spicy Grilled Chicken',8000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.22 PM (4).jpeg'],
+['Grilled Turkey',8000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.23 PM.jpeg'],
+['Grilled Fish with Chips',8500,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.23 PM (1).jpeg'],
+['Mixed Grill Platter',10000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.23 PM (2).jpeg'],
+['Small Chops Platter',5000,'Snacks','WhatsApp Image 2026-12-31 at 1.49.23 PM (3).jpeg'],
+['Grilled Chicken Quarters',7500,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.24 PM.jpeg'],
+['Roasted Chicken Pieces',7500,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.24 PM (1).jpeg'],
+['Spicy Yam Fries with Chicken & Sausage',6500,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.24 PM (2).jpeg'],
+['Yam Fries, Plantain & Assorted Meat',7000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.24 PM (3).jpeg'],
+['Chicken & Sausage Pizza',11000,'Pizza & Burgers','WhatsApp Image 2026-12-31 at 1.49.25 PM.jpeg'],
+['Plantain, Sausage & Egg',4500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.25 PM (1).jpeg'],
+['Nigerian Buns',3000,'Snacks','WhatsApp Image 2026-12-31 at 1.49.25 PM (2).jpeg'],
+['Chocolate Chip Cookies',3000,'Snacks','WhatsApp Image 2026-12-31 at 1.49.26 PM.jpeg'],
+['Chin Chin',3000,'Snacks','WhatsApp Image 2026-12-31 at 1.49.26 PM (1).jpeg'],
+['Pepperoni Pizza',12000,'Pizza & Burgers','WhatsApp Image 2026-12-31 at 1.49.27 PM.jpeg'],
+['Chicken Shawarma',5000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.27 PM (1).jpeg'],
+['Beef Shawarma',5000,'Grills & Protein','WhatsApp Image 2026-12-31 at 1.49.27 PM (2).jpeg'],
+['Cream-Filled Doughnuts',3500,'Snacks','WhatsApp Image 2026-12-31 at 1.49.27 PM (3).jpeg'],
+['Chocolate, Oreo & Strawberry Milkshakes',4000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.28 PM.jpeg'],
+['Zobo Drink',2000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.28 PM (1).jpeg'],
+['Coconut Yoghurt',3000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.28 PM (2).jpeg'],
+['Fruit & Yoghurt Parfait',4000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.29 PM.jpeg'],
+['Chivita Exotic Pineapple & Coconut',2000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.29 PM (1).jpeg'],
+['VitaMilk Soya Drink',2000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.29 PM (2).jpeg'],
+['Maltina (Assorted Flavours)',2000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.30 PM.jpeg'],
+['Assorted Soft Drinks',1500,'Drinks','WhatsApp Image 2026-12-31 at 1.49.31 PM.jpeg'],
+['Assorted Fresh Fruit Juices',3500,'Drinks','WhatsApp Image 2026-12-31 at 1.49.31 PM (1).jpeg'],
+['Assorted Fruit Cocktails',5000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.31 PM (2).jpeg'],
+['Fresh Tiger Nut Drink',3000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.32 PM.jpeg'],
+['Red Wine',15000,'Drinks','WhatsApp Image 2026-12-31 at 1.49.32 PM (1).jpeg'],
+['Special Fried Rice with Sausage & Chicken',6500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.32 PM (2).jpeg'],
+['Vegetable Fried Rice with Assorted Chicken',7500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.33 PM.jpeg'],
+['Jollof Rice with Grilled Chicken',8500,'Rice & Specials','WhatsApp Image 2026-12-31 at 1.49.33 PM (1).jpeg']
+];
+const cats=['All','Rice & Specials','Swallow & Soups','Grills & Protein','Pizza & Burgers','Snacks','Drinks'];
+let activeCat='All';
+let cart={};
+function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
+function renderMenu(){
+document.querySelectorAll('.curNGN').forEach(b=>b.classList.toggle('active',currency==='NGN'));
+document.querySelectorAll('.curUSD').forEach(b=>b.classList.toggle('active',currency==='USD'));
+const items=menu.map((m,i)=>({m,i})).filter(x=>activeCat==='All'||x.m[2]===activeCat);
+document.getElementById('menuGrid').innerHTML=items.map(({m,i})=>`
+<div class="food-card ${cart[i]?'selected':''}" onclick="selectFood(${i})">
+<div class="food-img"><img src="${encodeURI(m[3])}" alt="${m[0]}" onerror="this.remove()">🍽</div>
+<div class="food-body"><b>${m[0]}</b><span>${fmt(m[1])}</span>
+<div class="qty">
+<button onclick="event.stopPropagation();changeQty(${i},-1)">−</button>
+<strong>${cart[i]||1}</strong>
+<button onclick="event.stopPropagation();changeQty(${i},1)">+</button>
+</div></div>
+</div>`).join('');
+}
+function setCat(c){activeCat=c;renderCats();renderMenu()}
+function selectFood(i){if(cart[i]){delete cart[i]}else{cart[i]=1}renderMenu();updateCartBar()}
+function changeQty(i,change){cart[i]=(cart[i]||1)+change;if(cart[i]<=0)delete cart[i];renderMenu();updateCartBar()}
+function cartEntries(){return Object.keys(cart).map(i=>({item:menu[i],qty:cart[i]}))}
+function cartTotalAmount(){return cartEntries().reduce((sum,x)=>sum+x.item[1]*x.qty,0)}
+function updateCartBar(){
+const entries=cartEntries();
+const count=entries.reduce((sum,x)=>sum+x.qty,0);
+const bar=document.getElementById('cartBar');
+bar.classList.toggle('show',count>0);
+document.getElementById('cartCount').textContent=count+(count===1?' item selected':' items selected');
+document.getElementById('cartTotal').textContent=fmt(cartTotalAmount());
+}
+function openBasket(){
+const entries=cartEntries();
+if(!entries.length)return;
+document.getElementById('basketItems').innerHTML=entries.map(x=>`
+<div class="basket-row"><div><b>${x.item[0]}</b><small>${x.qty} × ${fmt(x.item[1])}</small></div><span>${fmt(x.item[1]*x.qty)}</span></div>`).join('');
+document.getElementById('orderTotal').textContent=fmt(cartTotalAmount());
+document.getElementById('basketModal').classList.add('open');
+}
+function closeBasket(){document.getElementById('basketModal').classList.remove('open')}
+function placeOrder(){
+const name=document.getElementById('orderName').value.trim();
+const phone=document.getElementById('orderPhone').value.trim();
+const address=document.getElementById('orderAddress').value.trim();
+if(!name||!phone||!address){miniToast('Please enter your full name, phone number and full delivery address.');return}
+localStorage.setItem('impactraFoodOrder',JSON.stringify({items:cartEntries().map(x=>({name:x.item[0],price:x.item[1],qty:x.qty})),total:cartTotalAmount(),name,phone,address}));
+closeBasket();
+document.getElementById('pendingModal').classList.add('open');
+}
+function closePending(){document.getElementById('pendingModal').classList.remove('open')}
+document.getElementById('basketModal').addEventListener('click',e=>{if(e.target.id==='basketModal')closeBasket()});
+document.getElementById('pendingModal').addEventListener('click',e=>{if(e.target.id==='pendingModal')closePending()});
+renderCats();renderMenu();updateCartBar();
+let miniTimer;
+function miniToast(text){const el=document.getElementById('miniToast');el.textContent=text;el.classList.add('show');clearTimeout(miniTimer);miniTimer=setTimeout(()=>el.classList.remove('show'),4000)}
+const toasts=[
+{name:'Michael · Nigeria',text:'Food Streak reward · <b>+₦15,000</b>',time:'Just now'},
+{name:'Sandra · Ghana',text:'Rent Relief programme · <b>+₦200,000</b>',time:'2 mins ago'},
+{name:'Brian · Kenya',text:'Daily Member Reward programme · <b>+5,000KSh</b>',time:'4 mins ago'},
+{name:'Blessing · Port Harcourt, Nigeria',text:'Business Empowerment programme · <b>+₦500,000</b>',time:'9 mins ago'},
+{name:'Grace · Nigeria',text:'Scholarship programme · Cambridge University Approved',time:'9 mins ago'},
+{name:'Daniel · Nairobi, Kenya',text:'Food Streak reward · Shared meals and claimed rewards',time:'10 mins ago'},
+{name:'Amina · Accra, Ghana',text:'Rent Relief · Account credited',time:'12 mins ago'},
+{name:'Chinedu · Lagos, Nigeria',text:'Daily Member Reward programme · <b>₦5,000</b>',time:'15 mins ago'},
+{name:'Peter · Mombasa, Kenya',text:'Business Empowerment programme · Application Approved',time:'19 mins ago'},
+{name:'Fatima · Abuja, Nigeria',text:'Scholarship programme · Applied for Manchester University',time:'20 mins ago'},
+{name:'Kwame · Kumasi, Ghana',text:'Food Streak programme · Meal sharing activity',time:'23 mins ago'},
+{name:'Olivia · London, United Kingdom',text:'Impactra member rewards · New programme information',time:'26 mins ago'},
+{name:'Daniel · Lagos, Nigeria',text:'Rent Relief approved · <b>+₦300,000</b>',time:'29 mins ago'},
+{name:'Esther · Enugu, Nigeria',text:'Business Empowerment application approved · <b>₦450,000</b>',time:'31 mins ago'},
+{name:'Mercy · Nairobi, Kenya',text:'Member reward credited · <b>+KSh 5,000</b>',time:'37 mins ago'},
+{name:'David · Abuja, Nigeria',text:'Withdrawal request placed · Pending processing',time:'40 mins ago'},
+{name:'Ama · Kumasi, Ghana',text:'Business Empowerment application submitted · Under review',time:'43 mins ago'}
+];
+let ti=0,hideTimer;
+const topToast=document.getElementById('topToast');
+function showToast(){
+const t=toasts[ti++%toasts.length];
+document.getElementById('toastName').textContent=t.name;
+document.getElementById('toastText').innerHTML=t.text;
+document.getElementById('toastTime').textContent=t.time;
+topToast.classList.add('show');
+clearTimeout(hideTimer);hideTimer=setTimeout(hideToast,7000);
+}
+function hideToast(){topToast.classList.remove('show')}
+setInterval(showToast,15000);
+</script>
+</body>
+</html>
