@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071F35">
+<title>Sign Up | Impactra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071F35;--navy2:#041625;--blue:#0B4F7C;--teal:#0E7C86;--gold:#F59E0B;--red:#E63B2E;--cream:#FFF8EC;--muted:#5F7285;--border:#EBDDC2;--green:#16A34A;--shadow:0 20px 50px rgba(7,31,53,.13)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at 90% 0%,rgba(255,194,77,.4),transparent 35%),var(--cream);color:#1E3448;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button,input,select{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}
+.container{width:min(1160px,calc(100% - 32px));margin:auto}
+.topbar{background:linear-gradient(90deg,var(--navy2),var(--blue));color:#fff;padding:10px 0;font-size:9.5px;font-weight:800;letter-spacing:1.6px}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.green-light{width:9px;height:9px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 1.6s infinite;flex-shrink:0}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.head{padding:10px 0;border-bottom:1px solid var(--border);background:rgba(255,248,236,.96);position:relative;z-index:50}
+.head .container{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px}
+.logo{width:150px;height:48px;object-fit:cover;object-position:center;flex-shrink:0}
+.secure{display:flex;align-items:center;gap:8px;font-size:9.5px;font-weight:800;letter-spacing:1.4px;color:var(--navy);white-space:nowrap;text-align:right}
+.back-btn{border:1.5px solid var(--border);background:#FFFCF4;color:var(--navy);padding:11px 16px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.wrap{width:min(620px,calc(100% - 32px));margin:44px auto 90px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:9.5px;letter-spacing:1.8px;font-weight:800;color:#8A6D3B;text-transform:uppercase;margin-bottom:16px}
+.eyebrow:before,.eyebrow:after{content:"";width:28px;height:2.5px;border-radius:99px;background:var(--red)}
+h1{font-family:Manrope;font-size:clamp(30px,6.5vw,42px);line-height:1.15;color:var(--navy);letter-spacing:-1px;margin-bottom:12px}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.85;max-width:500px;margin:auto}
+.card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px 24px;margin-top:32px;text-align:left;box-shadow:var(--shadow)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#F6EAD2;border-radius:14px;padding:5px;margin-bottom:32px}
+.tabs button{border:0;background:transparent;padding:14px;border-radius:10px;font-weight:700;font-size:13px;color:var(--muted)}
+.tabs button.active{background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff}
+.card h2{font-family:Manrope;font-size:24px;color:var(--navy);letter-spacing:-.6px;margin-bottom:6px}
+.card>p{color:var(--muted);font-size:13px;margin:0 0 28px;line-height:1.7}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:9px}
+.field input,.field select{width:100%;padding:16px;border:1px solid #E7D9BC;border-radius:12px;background:#FFFCF5;outline:none;color:var(--navy);font-size:14px}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:56px}
+.pass-wrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#FFF0C9;width:38px;height:38px;border-radius:9px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);margin:20px 0;line-height:1.7}
+.agree input{margin-top:3px;width:17px;height:17px;accent-color:var(--green);flex-shrink:0}
+.agree a{color:var(--red);font-weight:700;text-decoration:underline}
+.btn{width:100%;border:0;border-radius:13px;padding:16px;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy));box-shadow:0 12px 28px rgba(7,31,53,.25);transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.75;transform:none;cursor:wait}
+.forgot{display:block;text-align:right;color:var(--red);font-size:12px;font-weight:700;margin:-6px 0 20px}
+.msg{display:none;margin-top:14px;text-align:center;font-size:12.5px;font-weight:600}
+.msg.error{display:block;color:#DC2626}.msg.success{display:block;color:#15803D}
+.hidden{display:none!important}
+.plan-card{background:#fff;border:1.5px solid var(--border);border-left:6px solid var(--green);border-radius:20px;padding:28px 24px;margin-top:24px;text-align:left;box-shadow:var(--shadow);position:relative}
+.plan-card.tycoon{border-color:#F2C14E;border-left:6px solid var(--red)}
+.plan-card h3{font-family:Manrope;font-size:21px;letter-spacing:.4px;color:var(--navy)}
+.validity{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--muted);margin:4px 0 14px}
+.price{font-family:Manrope;font-size:42px;font-weight:800;color:var(--green);line-height:1}
+.verify{font-size:12px;color:var(--muted);margin:8px 0 18px}
+.plan-card ul{list-style:none;margin-bottom:24px}
+.plan-card li{font-size:13.5px;color:#425A6E;padding:7px 0 7px 26px;position:relative;line-height:1.6}
+.plan-card li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.recommended{position:absolute;top:18px;right:18px;background:var(--red);color:#fff;font-size:9px;font-weight:800;letter-spacing:1.2px;padding:7px 10px;border-radius:8px}
+.footer-note{text-align:center;color:#94A3B8;font-size:11px;margin-top:32px}
+.loading{position:fixed;inset:0;z-index:500;background:var(--cream);display:none;place-items:center}
+.loading.show{display:grid}
+.loading img{width:105px;height:105px;object-fit:cover;object-position:left center;animation:zoom 1.2s ease-in-out infinite}
+@keyframes zoom{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+.success-overlay{position:fixed;inset:0;z-index:600;background:rgba(4,22,37,.78);backdrop-filter:blur(4px);display:none;place-items:center;padding:20px}
+.success-overlay.show{display:grid}
+.success-box{background:#FFFDF6;border-radius:24px;padding:36px 26px;width:min(440px,100%);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.check-circle{width:72px;height:72px;border:3px solid var(--green);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:var(--green);font-size:36px;font-weight:800}
+.success-box h2{font-family:Manrope;font-size:27px;color:var(--navy);line-height:1.25;margin-bottom:10px}
+.success-box p{color:var(--muted);font-size:13.5px;margin-bottom:24px}
+.toast{position:fixed;bottom:16px;z-index:400;width:min(430px,calc(100% - 32px));background:rgba(255,255,255,.97);border:1px solid rgba(7,31,53,.1);border-radius:18px;padding:14px 42px 14px 14px;box-shadow:0 24px 60px rgba(7,31,53,.25);display:flex;gap:13px;align-items:center;opacity:0;transition:.55s;pointer-events:none}
+.toast.left{left:16px;transform:translateX(-120%)}.toast.right{right:16px;transform:translateX(120%)}
+.toast.show{transform:translateX(0);opacity:1;pointer-events:auto}
+.avatar{position:relative;width:48px;height:48px;flex:0 0 48px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--navy))}
+.avatar .green-light{position:absolute;right:0;bottom:1px;border:2px solid #fff;width:13px;height:13px}
+.toast-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.toast-top b{font-size:13px;color:var(--navy)}
+.verified{color:#fff;background:#1D9BF0;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800}
+.live{font-size:9px;font-weight:800;letter-spacing:1px;color:#15803D;background:#DCFCE7;padding:3px 7px;border-radius:99px;display:inline-flex;align-items:center;gap:5px}
+.live i{width:6px;height:6px;border-radius:50%;background:#22C55E;animation:pulse 1.6s infinite}
+.toast p{font-size:12.5px;line-height:1.45;color:#52687B}.toast small{font-size:11px;color:#94A3B8}
+.toast-close{position:absolute;right:10px;top:9px;border:0;background:transparent;color:#94A3B8;font-size:18px}
+.toast-progress{position:absolute;left:14px;right:14px;bottom:0;height:3px;background:#EEF2F7;overflow:hidden}
+.toast-progress span{display:block;height:100%;background:linear-gradient(90deg,#22C55E,var(--gold),var(--red));transform-origin:left}
+.toast.show .toast-progress span{animation:shrink 7s linear forwards}@keyframes shrink{to{transform:scaleX(0)}}
+@media(max-width:650px){.logo{width:140px;height:45px}.secure{font-size:8.5px;letter-spacing:1px}.card{padding:26px 20px}.wrap{margin-top:36px}.back-btn{padding:10px 13px;font-size:11px}}
+@media(max-width:380px){.logo{width:126px;height:42px}.secure{font-size:8px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container">
+<span>PEOPLE • PURPOSE • PROGRESS</span>
+</div></div>
+
+<div class="head"><div class="container">
+<a href="index.html"><img src="logo.png" class="logo" alt="Impactra"></a>
+<span class="secure" id="secureText"><i class="green-light"></i> SECURE ACCOUNT ACCESS</span>
+<button class="back-btn hidden" id="backBtn" onclick="backToSignup()">← Back to sign up</button>
+</div></div>
+
+<main class="wrap" id="authScreen">
+<div class="eyebrow">Your next chapter starts here</div>
+<h1>Welcome to Impactra</h1>
+<p class="sub">Create your account or sign in to continue to your member dashboard.</p>
+
+<div class="card">
+<div class="tabs">
+<button id="signupTab" class="active" onclick="switchAuth('signup')">Sign Up</button>
+<button id="signinTab" onclick="switchAuth('signin')">Sign In</button>
+</div>
+
+<form id="signupForm" novalidate>
+<h2>Create your account</h2>
+<p>Enter your details to get started.</p>
+<div class="field"><label>Full name</label><input id="fullName" placeholder="Enter your full name" autocomplete="name"></div>
+<div class="field"><label>Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+<div class="field"><label>Phone number</label><input id="phone" type="tel" placeholder="+234..." autocomplete="tel"></div>
+<div class="field"><label>Country</label>
+<select id="country">
+<option value="" selected>Select your country</option>
+<option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option>
+<option>Cameroon</option><option>Uganda</option><option>Tanzania</option><option>Egypt</option>
+<option>United Kingdom</option><option>United States</option><option>Other</option>
+</select></div>
+<div class="field"><label>Password</label>
+<div class="pass-wrap"><input id="password" type="password" placeholder="At least 6 characters">
+<button type="button" onclick="togglePass('password',this)">👁</button></div></div>
+<div class="field"><label>Confirm password</label>
+<div class="pass-wrap"><input id="confirmPassword" type="password" placeholder="Repeat password">
+<button type="button" onclick="togglePass('confirmPassword',this)">👁</button></div></div>
+<div class="field"><label>Reason for signing up</label>
+<select id="reason">
+<option value="">Choose what interests you</option>
+<option>Cooking dishes / Food rewards</option><option>Rent relief</option>
+<option>Scholarship application</option><option>Bills assistance</option>
+<option>Order food from restaurants</option><option>Financial assistance</option><option>Hospitality</option>
+</select></div>
+<label class="agree"><input id="agree" type="checkbox">
+<span>I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms & Conditions</a>.</span></label>
+<button class="btn" id="signupBtn" type="submit">Create account →</button>
+<div class="msg" id="signupMsg"></div>
+</form>
+
+<form id="signinForm" class="hidden" novalidate>
+<h2>Good to see you again</h2>
+<p>Sign in with your email address or phone number.</p>
+<div class="field"><label>Email or phone number</label><input id="signinId" placeholder="Email address or phone number"></div>
+<div class="field"><label>Password</label>
+<div class="pass-wrap"><input id="signinPassword" type="password" placeholder="Enter your password">
+<button type="button" onclick="togglePass('signinPassword',this)">👁</button></div></div>
+<a class="forgot" href="#" onclick="return forgotPassword()">Forgot password?</a>
+<button class="btn" id="signinBtn" type="submit">Sign in →</button>
+<div class="msg" id="signinMsg"></div>
+</form>
+</div>
+<p class="footer-note">© 2026 Impactra. All rights reserved.</p>
+</main>
+
+<main class="wrap hidden" id="planScreen">
+<div class="eyebrow">Membership</div>
+<h1>Choose your plan</h1>
+<p class="sub">Choose the Impactra plan that matches the access you want. Selecting a plan does not activate it; activation remains pending until payment is completed.</p>
+
+<div class="plan-card">
+<h3>MAGNATE PLAN</h3>
+<div class="validity">6-MONTH VALIDITY</div>
+<div class="price">₦9,500</div>
+<div class="verify">Verification pass</div>
+<ul>
+<li>Limited access to selected features</li>
+<li>Impact Bonus: ₦12,000</li>
+<li>Post What You Eat: ₦2,500 × 3 daily</li>
+<li>Food Streak: ₦250 per streak</li>
+<li>Rent Relief pathway: ₦200,000 – ₦500,000</li>
+<li>Subscription access for six months</li>
+</ul>
+<button class="btn" onclick="selectPlan('Magnate',9500,12000)">Select Magnate Plan →</button>
+</div>
+
+<div class="plan-card tycoon">
+<span class="recommended">RECOMMENDED</span>
+<h3>TYCOON PLAN</h3>
+<div class="validity">12-MONTH VALIDITY</div>
+<div class="price">₦16,500</div>
+<div class="verify">Verification pass</div>
+<ul>
+<li>Unlimited access to all Impactra features</li>
+<li>Impact Bonus: ₦25,000</li>
+<li>Post What You Eat: ₦5,000 × 3 daily</li>
+<li>Food Streak: ₦500 per streak</li>
+<li>Rent Relief pathway: ₦500,000 – ₦1,000,000</li>
+<li>Expanded access to scholarship opportunities</li>
+<li>Full access to Impactra Rent Relief programmes</li>
+<li>Access to all food, restaurant and reward features</li>
+<li>Access to all available community tasks and activities</li>
+<li>Priority access to programme updates and opportunities</li>
+<li>12-month subscription validity</li>
+</ul>
+<button class="btn" onclick="selectPlan('Tycoon',16500,25000)">Select Tycoon Plan →</button>
+</div>
+<p class="footer-note">© 2026 Impactra. All rights reserved.</p>
+</main>
+
+<div class="loading" id="loading"><img src="logo.png" alt="Impactra"></div>
+
+<div class="success-overlay" id="successOverlay">
+<div class="success-box">
+<div class="check-circle">✓</div>
+<h2>Account created<br>successfully!</h2>
+<p id="successText">Your Magnate plan has been selected successfully.</p>
+<button class="btn" id="dashboardBtn" onclick="goDashboard()">Proceed to dashboard (5) →</button>
+</div>
+</div>
+
+<div class="toast left" id="toast">
+<div class="avatar"><span id="toastInitials">DO</span><i class="green-light"></i></div>
+<div>
+<div class="toast-top"><b id="toastName">Daniel O.</b><span class="verified">✓</span><span class="live"><i></i>LIVE</span></div>
+<p id="toastText"></p><small id="toastTime"></small>
+</div>
+<button class="toast-close" onclick="hideToast()">✕</button>
+<div class="toast-progress"><span id="toastBar"></span></div>
+</div>
+
+<script>
+function switchAuth(type){
+const signup=type==='signup';
+document.getElementById('signupForm').classList.toggle('hidden',!signup);
+document.getElementById('signinForm').classList.toggle('hidden',signup);
+document.getElementById('signupTab').classList.toggle('active',signup);
+document.getElementById('signinTab').classList.toggle('active',!signup);
+}
+function togglePass(id,btn){
+const input=document.getElementById(id);
+input.type=input.type==='password'?'text':'password';
+btn.textContent=input.type==='password'?'👁':'🙈';
+}
+function showMsg(id,text,type){
+const el=document.getElementById(id);
+el.textContent=text;el.className='msg '+type;
+}
+function forgotPassword(){
+if(!document.getElementById('signinId').value.trim()){
+showMsg('signinMsg','Please enter your email or phone number first.','error');
+}else{
+showMsg('signinMsg','Password recovery is not yet connected. Please contact support.','error');
+}
+return false;
+}
+document.getElementById('signupForm').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('fullName').value.trim();
+const email=document.getElementById('email').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const country=document.getElementById('country').value;
+const password=document.getElementById('password').value;
+const confirm=document.getElementById('confirmPassword').value;
+const reason=document.getElementById('reason').value;
+const agree=document.getElementById('agree').checked;
+const btn=document.getElementById('signupBtn');
+if(!name||!email||!phone||!country||!password||!confirm||!reason||!agree){
+showMsg('signupMsg','Please complete every field.','error');return;
+}
+if(!email.includes('@')){
+showMsg('signupMsg','Please enter a valid email address.','error');return;
+}
+if(password.length<6){
+showMsg('signupMsg','Password must be at least 6 characters.','error');return;
+}
+if(password!==confirm){
+showMsg('signupMsg','Passwords do not match.','error');return;
+}
+showMsg('signupMsg','','error');
+btn.disabled=true;btn.textContent='Please wait...';
+localStorage.setItem('impactraUser',JSON.stringify({name,email,phone,country,reason}));
+setTimeout(function(){
+btn.disabled=false;btn.textContent='Create account →';
+document.getElementById('authScreen').classList.add('hidden');
+document.getElementById('planScreen').classList.remove('hidden');
+document.getElementById('secureText').classList.add('hidden');
+document.getElementById('backBtn').classList.remove('hidden');
+window.scrollTo({top:0,behavior:'smooth'});
+},1800);
+});
+document.getElementById('signinForm').addEventListener('submit',function(e){
+e.preventDefault();
+const id=document.getElementById('signinId').value.trim();
+const pass=document.getElementById('signinPassword').value;
+const btn=document.getElementById('signinBtn');
+if(!id||!pass){showMsg('signinMsg','Please complete every field.','error');return;}
+btn.disabled=true;btn.textContent='Please wait...';
+setTimeout(function(){window.location.href='dashboard.html';},1500);
+});
+function backToSignup(){
+document.getElementById('planScreen').classList.add('hidden');
+document.getElementById('authScreen').classList.remove('hidden');
+document.getElementById('backBtn').classList.add('hidden');
+document.getElementById('secureText').classList.remove('hidden');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+let countdownTimer;
+function selectPlan(plan,price,bonus){
+localStorage.setItem('impactraPlan',JSON.stringify({plan,price,bonus,status:'pending activation'}));
+document.getElementById('loading').classList.add('show');
+setTimeout(function(){
+document.getElementById('loading').classList.remove('show');
+document.getElementById('successText').textContent='Your '+plan+' plan has been selected successfully.';
+document.getElementById('successOverlay').classList.add('show');
+let count=5;
+const btn=document.getElementById('dashboardBtn');
+btn.textContent='Proceed to dashboard ('+count+') →';
+clearInterval(countdownTimer);
+countdownTimer=setInterval(function(){
+count--;
+if(count<=0){clearInterval(countdownTimer);goDashboard();}
+else{btn.textContent='Proceed to dashboard ('+count+') →';}
+},1000);
+},2200);
+}
+function goDashboard(){
+clearInterval(countdownTimer);
+window.location.href='dashboard.html';
+}
+const toasts=[
+{name:'Daniel O.',initials:'DO',color:'linear-gradient(135deg,#0E7C86,#071F35)',text:'🇳🇬 Nigeria · Impactra Workline · Full-time opportunity: ₦150,000–₦200,000/month.',time:'Just now'},
+{name:'Amina K.',initials:'AK',color:'linear-gradient(135deg,#F59E0B,#E63B2E)',text:'🇰🇪 Kenya · Business Empowerment · Business support opportunity: ₦500,000.',time:'5 mins ago'},
+{name:'Kwame B.',initials:'KB',color:'linear-gradient(135deg,#16A34A,#0E5A7A)',text:'🇬🇭 Ghana · Anonymous Aid · School-fees assistance: Application received.',time:'12 mins ago'},
+{name:'Sarah J.',initials:'SJ',color:'linear-gradient(135deg,#0E7C86,#EC4899)',text:'🇬🇧 United Kingdom · Impactra Workline · Part-time opportunity available.',time:'18 mins ago'},
+{name:'Chiamaka E.',initials:'CE',color:'linear-gradient(135deg,#7C3AED,#E63B2E)',text:'🇳🇬 Nigeria · Post What You Eat · Eligible food-post reward: ₦2,500.',time:'32 mins ago'},
+{name:'Michael R.',initials:'MR',color:'linear-gradient(135deg,#475569,#F59E0B)',text:'🇺🇸 United States · Scholarship programme · Application received.',time:'1 hour ago'},
+{name:'Brian M.',initials:'BM',color:'linear-gradient(135deg,#0E5A7A,#16A34A)',text:'🇰🇪 Kenya · Community Tasks · Team activity reward opportunity.',time:'2 hours ago'},
+{name:'Thabo M.',initials:'TM',color:'linear-gradient(135deg,#334155,#0E7C86)',text:'🇿🇦 South Africa · Anonymous Aid · Rent and utility support application received.',time:'3 hours ago'},
+{name:'Olivia W.',initials:'OW',color:'linear-gradient(135deg,#F43F5E,#F59E0B)',text:'🇬🇧 United Kingdom · Daily Impact Earnings programme.',time:'4 hours ago'},
+{name:'Kwame A.',initials:'KA',color:'linear-gradient(135deg,#16A34A,#F59E0B)',text:'🇬🇭 Ghana · Food Streak · Food-sharing streak reward.',time:'5 hours ago'},
+{name:'Fatima S.',initials:'FS',color:'linear-gradient(135deg,#EC4899,#F59E0B)',text:'🇳🇬 Nigeria · Rent Relief · Application in review.',time:'6 hours ago'},
+{name:'Grace A.',initials:'GA',color:'linear-gradient(135deg,#F97316,#7C3AED)',text:'🇬🇭 Ghana · Food Streak · Qualifying streak reward.',time:'7 hours ago'}
+];
+let ti=0,timer,side='left';
+const toast=document.getElementById('toast');
+function showToast(){
+const t=toasts[ti++%toasts.length];
+side=(side==='left')?'right':'left';
+toast.classList.remove('show','left','right');
+void toast.offsetWidth;
+toast.classList.add(side);
+document.getElementById('toastName').textContent=t.name;
+document.getElementById('toastInitials').textContent=t.initials;
+document.querySelector('.avatar').style.background=t.color;
+document.getElementById('toastText').textContent=t.text;
+document.getElementById('toastTime').textContent=t.time;
+const bar=document.getElementById('toastBar');
+bar.style.animation='none';void bar.offsetWidth;
+bar.style.animation='shrink 7s linear forwards';
+requestAnimationFrame(()=>toast.classList.add('show'));
+clearTimeout(timer);
+timer=setTimeout(hideToast,7000);
+setTimeout(showToast,27000);
+}
+function hideToast(){toast.classList.remove('show')}
+setTimeout(showToast,8000);
+</script>
+</body>
+</html>
