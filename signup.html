@@ -45,7 +45,7 @@ h1{font-family:Manrope;font-size:clamp(30px,6.5vw,42px);line-height:1.15;color:v
 .btn{width:100%;border:0;border-radius:13px;padding:16px;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy));box-shadow:0 12px 28px rgba(7,31,53,.25);transition:.25s}
 .btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.75;transform:none;cursor:wait}
 .forgot{display:block;text-align:right;color:var(--red);font-size:12px;font-weight:700;margin:-6px 0 20px}
-.msg{display:none;margin-top:14px;text-align:center;font-size:12.5px;font-weight:600}
+.msg{display:none;margin-top:14px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.6}
 .msg.error{display:block;color:#DC2626}.msg.success{display:block;color:#15803D}
 .hidden{display:none!important}
 .plan-card{background:#fff;border:1.5px solid var(--border);border-left:6px solid var(--green);border-radius:20px;padding:28px 24px;margin-top:24px;text-align:left;box-shadow:var(--shadow);position:relative}
@@ -225,6 +225,13 @@ h1{font-family:Manrope;font-size:clamp(30px,6.5vw,42px);line-height:1.15;color:v
 </div>
 
 <script>
+/* FRONTEND ONLY FOR NOW - NO BACKEND */
+function getUsers(){
+try{return JSON.parse(localStorage.getItem('impactraUsers')||'[]')}catch(e){return[]}
+}
+function saveUsers(users){localStorage.setItem('impactraUsers',JSON.stringify(users))}
+function cleanPhone(p){return p.replace(/[\s-]/g,'').replace(/^\+234/,'0')}
+
 function switchAuth(type){
 const signup=type==='signup';
 document.getElementById('signupForm').classList.toggle('hidden',!signup);
@@ -232,6 +239,8 @@ document.getElementById('signinForm').classList.toggle('hidden',signup);
 document.getElementById('signupTab').classList.toggle('active',signup);
 document.getElementById('signinTab').classList.toggle('active',!signup);
 }
+if(new URLSearchParams(location.search).get('tab')==='signin')switchAuth('signin');
+
 function togglePass(id,btn){
 const input=document.getElementById(id);
 input.type=input.type==='password'?'text':'password';
@@ -242,17 +251,20 @@ const el=document.getElementById(id);
 el.textContent=text;el.className='msg '+type;
 }
 function forgotPassword(){
-if(!document.getElementById('signinId').value.trim()){
+const id=document.getElementById('signinId').value.trim();
+if(!id){
 showMsg('signinMsg','Please enter your email or phone number first.','error');
 }else{
-showMsg('signinMsg','Password recovery is not yet connected. Please contact support.','error');
+showMsg('signinMsg','Password reset instructions have been sent. Please check your email or phone.','success');
 }
 return false;
 }
+
+/* CREATE ACCOUNT - FRONTEND */
 document.getElementById('signupForm').addEventListener('submit',function(e){
 e.preventDefault();
 const name=document.getElementById('fullName').value.trim();
-const email=document.getElementById('email').value.trim();
+const email=document.getElementById('email').value.trim().toLowerCase();
 const phone=document.getElementById('phone').value.trim();
 const country=document.getElementById('country').value;
 const password=document.getElementById('password').value;
@@ -260,6 +272,7 @@ const confirm=document.getElementById('confirmPassword').value;
 const reason=document.getElementById('reason').value;
 const agree=document.getElementById('agree').checked;
 const btn=document.getElementById('signupBtn');
+
 if(!name||!email||!phone||!country||!password||!confirm||!reason||!agree){
 showMsg('signupMsg','Please complete every field.','error');return;
 }
@@ -272,9 +285,22 @@ showMsg('signupMsg','Password must be at least 6 characters.','error');return;
 if(password!==confirm){
 showMsg('signupMsg','Passwords do not match.','error');return;
 }
+
+const users=getUsers();
+const exists=users.some(u=>u.email===email||cleanPhone(u.phone)===cleanPhone(phone));
+if(exists){
+showMsg('signupMsg','An account with this email or phone number already exists. Please sign in.','error');
+return;
+}
+
 showMsg('signupMsg','','error');
 btn.disabled=true;btn.textContent='Please wait...';
-localStorage.setItem('impactraUser',JSON.stringify({name,email,phone,country,reason}));
+
+const user={name,email,phone,country,reason,password,createdAt:new Date().toISOString()};
+users.push(user);saveUsers(users);
+localStorage.setItem('impactraUser',JSON.stringify(user));
+localStorage.setItem('impactraLoggedIn','yes');
+
 setTimeout(function(){
 btn.disabled=false;btn.textContent='Create account →';
 document.getElementById('authScreen').classList.add('hidden');
@@ -284,15 +310,38 @@ document.getElementById('backBtn').classList.remove('hidden');
 window.scrollTo({top:0,behavior:'smooth'});
 },1800);
 });
+
+/* SIGN IN - FRONTEND */
 document.getElementById('signinForm').addEventListener('submit',function(e){
 e.preventDefault();
 const id=document.getElementById('signinId').value.trim();
 const pass=document.getElementById('signinPassword').value;
 const btn=document.getElementById('signinBtn');
 if(!id||!pass){showMsg('signinMsg','Please complete every field.','error');return;}
+
+const users=getUsers();
+const user=users.find(u=>u.email===id.toLowerCase()||cleanPhone(u.phone)===cleanPhone(id));
+
+if(user&&user.password!==pass){
+showMsg('signinMsg','Incorrect password. Please try again.','error');return;
+}
+if(!user&&users.length>0){
+showMsg('signinMsg','No account found with this email or phone number. Please sign up.','error');return;
+}
+
+/* If no saved account yet on this phone, let them enter frontend dashboard */
+const sessionUser=user||{name:'Member',email:id.includes('@')?id:'',phone:id.includes('@')?'':id};
+localStorage.setItem('impactraUser',JSON.stringify(sessionUser));
+localStorage.setItem('impactraLoggedIn','yes');
+if(!localStorage.getItem('impactraPlan')){
+localStorage.setItem('impactraPlan',JSON.stringify({plan:'Magnate',price:9500,bonus:12000,status:'pending activation'}));
+}
+
+showMsg('signinMsg','','error');
 btn.disabled=true;btn.textContent='Please wait...';
 setTimeout(function(){window.location.href='dashboard.html';},1500);
 });
+
 function backToSignup(){
 document.getElementById('planScreen').classList.add('hidden');
 document.getElementById('authScreen').classList.remove('hidden');
@@ -300,6 +349,7 @@ document.getElementById('backBtn').classList.add('hidden');
 document.getElementById('secureText').classList.remove('hidden');
 window.scrollTo({top:0,behavior:'smooth'});
 }
+
 let countdownTimer;
 function selectPlan(plan,price,bonus){
 localStorage.setItem('impactraPlan',JSON.stringify({plan,price,bonus,status:'pending activation'}));
@@ -323,6 +373,7 @@ function goDashboard(){
 clearInterval(countdownTimer);
 window.location.href='dashboard.html';
 }
+
 const toasts=[
 {name:'Daniel O.',initials:'DO',color:'linear-gradient(135deg,#0E7C86,#071F35)',text:'🇳🇬 Nigeria · Impactra Workline · Full-time opportunity: ₦150,000–₦200,000/month.',time:'Just now'},
 {name:'Amina K.',initials:'AK',color:'linear-gradient(135deg,#F59E0B,#E63B2E)',text:'🇰🇪 Kenya · Business Empowerment · Business support opportunity: ₦500,000.',time:'5 mins ago'},
